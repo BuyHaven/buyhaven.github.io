@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUYHAVEN | One Basket. Endless Choices.</title>
+<meta name="description" content="BUYHAVEN: clothing, footwear, electronics, beauty, home and grocery in one place.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--ink:#1b2a41;--bg:#f6f7f9;--card:#fff;--line:#e3e6ec;--brand:#0f766e;--brand-d:#0b5a54;--warm:#e9a23b;--mute:#5d6778}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 16px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.4rem;color:#fff;letter-spacing:.5px}
+.logo span{color:var(--warm)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#dbe2ee;padding:6px 10px;border-radius:6px;font-weight:500;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero{background:linear-gradient(135deg,#1b2a41,#0f766e);color:#fff;padding:56px 0}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800}
+.hero p{max-width:540px;color:#d6e6e4;font-size:1.1rem}
+.btn{display:inline-block;background:var(--warm);color:#1b2a41;border:0;padding:12px 22px;border-radius:8px;font:700 1rem inherit;font-family:inherit;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.btn.dark{background:var(--brand);color:#fff}.btn.dark:hover{background:var(--brand-d)}
+.btn[disabled]{background:#c9ced8;color:#fff;cursor:not-allowed}
+section{padding:36px 0}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:8px;padding:16px;color:var(--ink);font-weight:700}
+.cat:hover{border-left-color:var(--warm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.prod img,.noimg{width:100%;aspect-ratio:1/1;object-fit:cover;background:#e9ecf1;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:.9rem}
+.prod .in{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .nm{font-weight:700}
+.prod .ct{font-size:.8rem;color:var(--mute)}
+.prod .ds{font-size:.88rem;color:var(--mute)}
+.price{font-size:1.15rem;font-weight:800;color:var(--brand)}
+.tag{font-size:.8rem;font-weight:700}.tag.ok{color:#15803d}.tag.no{color:#b91c1c}
+.prod .btn{margin-top:auto;text-align:center;width:100%}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cfd4de;border-radius:8px;font:inherit;background:#fff}
+.tools input{flex:2;min-width:200px}.tools select{flex:1;min-width:160px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:680px}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}.bar{justify-content:center}nav{margin:0;justify-content:center}}
+.msg{padding:12px;border-radius:8px;margin:12px 0}
+.msg.err{background:#fde8e8;color:#9b1c1c}.msg.good{background:#e3f6ec;color:#14532d}
+.big{font-size:1.5rem;font-weight:800;color:var(--brand)}
+.text p,.text li{max-width:760px}
+footer{background:var(--ink);color:#c5cddb;padding:30px 0;margin-top:30px;font-size:.92rem}
+footer a{color:#e9eef7}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.fcols div a{display:block;padding:2px 0}
+.empty{color:var(--mute);padding:24px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#home">BUY<span>HAVEN</span></a>
+    <nav>
+      <a href="#home">Home</a><a href="#shop">Shop All</a><a href="#about">About Us</a><a href="#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><strong style="color:#fff;font-size:1.1rem">BUYHAVEN</strong><br>One Basket. Endless Choices.</div>
+      <div id="fcats"></div>
+      <div>
+        <a href="#about">About Us</a><a href="#contact">Contact Us</a>
+        <a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a>
+        <a href="#shipping">Shipping, Cancellation &amp; Return Policy</a>
+      </div>
+    </div>
+    <p style="margin-top:20px">&copy; <span id="yr"></span> BUYHAVEN. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+/* ====== SIRF YE 3 LINES BADALNI HAIN ====== */
+var CONFIG = {
+  API: "PASTE_YOUR_WEB_APP_URL_HERE",      // Step 3 wala Apps Script URL
+  EMAIL: "yourbusiness@gmail.com",          // aapka business email
+  PHONE: "+91 00000 00000"                  // aapka contact number
+};
+/* ========================================= */
+
+var CATS = ["Men's Clothing","Women's Clothing","Kids' Clothing","Footwear & Accessories","Electronics & Gadgets","Beauty & Personal Care","Home & Kitchen","Grocery & Daily Needs"];
+var products = [], loaded = false, loadFailed = false;
+var app = document.getElementById("app");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeUrl(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:""}
+function inStock(p){var a=String(p.Availability||"").toLowerCase();return a.indexOf("out")<0 && a.indexOf("no")!==0 && a!=="unavailable"}
+function money(v){var n=Number(v);return isNaN(n)?esc(v):"₹"+n.toLocaleString("en-IN")}
+function list(s){return String(s||"").split(",").map(function(x){return x.trim()}).filter(Boolean)}
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.getElementById("fcats").innerHTML = CATS.map(function(c){return '<a href="#cat/'+encodeURIComponent(c)+'">'+esc(c)+'</a>'}).join("");
+
+function loadProducts(){
+  if(CONFIG.API.indexOf("PASTE_")===0){loaded=true;loadFailed=true;route();return}
+  fetch(CONFIG.API).then(function(r){return r.json()}).then(function(d){
+    products = d.success ? d.products : []; loadFailed = !d.success;
+  }).catch(function(){loadFailed=true}).then(function(){loaded=true;route()});
+}
+
+function card(p){
+  var img = safeUrl(p.Image), ok = inStock(p);
+  var meta = [];
+  if(p.Sizes) meta.push("Sizes: "+esc(p.Sizes));
+  if(p.Colours) meta.push("Colours: "+esc(p.Colours));
+  return '<div class="prod">'+
+    (img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.Name)+'">':'<div class="noimg">No image</div>')+
+    '<div class="in"><div class="ct">'+esc(p.Category)+'</div><div class="nm">'+esc(p.Name)+'</div>'+
+    '<div class="ds">'+esc(p.Description)+'</div>'+
+    (meta.length?'<div class="ds">'+meta.join(" | ")+'</div>':'')+
+    '<div class="price">'+money(p.Price)+'</div>'+
+    '<div class="tag '+(ok?'ok':'no')+'">'+(ok?'In Stock':'Out of Stock')+'</div>'+
+    (ok?'<a class="btn dark" href="#order/'+encodeURIComponent(p.ProductID)+'">Order Now</a>':'<button class="btn" disabled>Out of Stock</button>')+
+    '</div></div>';
+}
+
+function statusNote(){
+  if(!loaded) return '<p class="empty">Products load ho rahe hain...</p>';
+  if(loadFailed) return '<p class="empty">Products abhi load nahi ho paye. Thodi der baad page refresh karein.</p>';
+  return '';
+}
+
+function gridHtml(cat,q){
+  if(!loaded||loadFailed) return statusNote();
+  q=(q||"").toLowerCase();
+  var items = products.filter(function(p){
+    if(cat && p.Category!==cat) return false;
+    if(q && (String(p.Name)+" "+String(p.Description)+" "+String(p.Category)).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  if(!items.length) return '<p class="empty">Is category mein abhi koi product nahi hai. Jaldi hi aa raha hai!</p>';
+  return '<div class="grid">'+items.map(card).join("")+'</div>';
+}
+
+function pageHome(){
+  app.innerHTML =
+  '<div class="hero"><div class="wrap"><h1>One Basket.<br>Endless Choices.</h1>'+
+  '<p>Kapde, footwear, electronics, beauty, ghar ka saaman aur grocery. Sab kuch ek hi jagah.</p>'+
+  '<a class="btn" href="#shop">Shop All</a></div></div>'+
+  '<section><div class="wrap"><h2>Shop by category</h2><div class="cats">'+
+  CATS.map(function(c){return '<a class="cat" href="#cat/'+encodeURIComponent(c)+'">'+esc(c)+'</a>'}).join("")+
+  '</div></div></section>'+
+  '<section><div class="wrap"><h2>Latest products</h2><div id="latest"></div></div></section>';
+  var el=document.getElementById("latest");
+  if(!loaded||loadFailed){el.innerHTML=statusNote();return}
+  var items=products.slice(-8).reverse();
+  el.innerHTML = items.length?'<div class="grid">'+items.map(card).join("")+'</div>':'<p class="empty">Products jaldi hi aa rahe hain.</p>';
+}
+
+function pageShop(cat){
+  app.innerHTML = '<section><div class="wrap"><h2>'+esc(cat||"Shop All")+'</h2>'+
+  '<div class="tools"><input id="q" type="search" placeholder="Product search karein...">'+
+  '<select id="cf"><option value="">All categories</option>'+
+  CATS.map(function(c){return '<option value="'+esc(c)+'"'+(c===cat?' selected':'')+'>'+esc(c)+'</option>'}).join("")+
+  '</select></div><div id="res"></div></div></section>';
+  var q=document.getElementById("q"), cf=document.getElementById("cf"), res=document.getElementById("res");
+  function upd(){res.innerHTML=gridHtml(cf.value,q.value)}
+  q.oninput=upd; cf.onchange=upd; upd();
+}
+
+function pageOrder(id){
+  if(!loaded){app.innerHTML='<section><div class="wrap">'+statusNote()+'</div></section>';return}
+  var p = products.filter(function(x){return String(x.ProductID)===String(id)})[0];
+  if(!p){app.innerHTML='<section><div class="wrap"><div class="box"><h2>Product nahi mila</h2><p>Ye product ab available nahi hai.</p><a class="btn dark" href="#shop">Shop All</a></div></div></section>';return}
+  var sizes=list(p.Sizes), cols=list(p.Colours);
+  function pick(id,arr,label){
+    if(!arr.length) return '<label>'+label+' (optional)</label><input id="'+id+'" maxlength="50">';
+    return '<label>'+label+'</label><select id="'+id+'">'+arr.map(function(a){return '<option>'+esc(a)+'</option>'}).join("")+'</select>';
+  }
+  app.innerHTML='<section><div class="wrap"><div class="box"><h2>Order Now</h2>'+
+  '<p><strong>'+esc(p.Name)+'</strong><br><span class="price">'+money(p.Price)+'</span></p>'+
+  '<div id="fm">'+
+  '<label>Aapka naam *</label><input id="name" maxlength="80">'+
+  '<div class="two"><div><label>Mobile number *</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit"></div>'+
+  '<div><label>Email (optional)</label><input id="email" type="email" maxlength="100"></div></div>'+
+  '<label>Poora address *</label><textarea id="address" rows="3" maxlength="300" placeholder="Ghar no., gali, area, landmark"></textarea>'+
+  '<div class="two"><div><label>State *</label><input id="state" maxlength="50"></div><div><label>City *</label><input id="city" maxlength="50"></div></div>'+
+  '<div class="two"><div><label>PIN code *</label><input id="pin" inputmode="numeric" maxlength="6"></div>'+
+  '<div><label>Quantity *</label><input id="qty" type="number" min="1" max="20" value="1"></div></div>'+
+  '<div class="two"><div>'+pick("size",sizes,"Size")+'</div><div>'+pick("colour",cols,"Colour")+'</div></div>'+
+  '<label>Notes (optional)</label><textarea id="notes" rows="2" maxlength="300"></textarea>'+
+  '<div id="err"></div>'+
+  '<p style="font-size:.85rem;color:var(--mute)">Order ke baad hum aapko call/WhatsApp karke payment aur delivery confirm karenge.</p>'+
+  '<button class="btn dark" id="go">Order Now</button></div></div></div></section>';
+  document.getElementById("go").onclick=function(){submitOrder(p)};
+}
+
+function val(id){var e=document.getElementById(id);return e?e.value.trim():""}
+function submitOrder(p){
+  var d={name:val("name"),mobile:val("mobile"),email:val("email"),address:val("address"),state:val("state"),city:val("city"),pin:val("pin"),
+    productName:p.Name,productId:p.ProductID,size:val("size"),colour:val("colour"),quantity:val("qty"),notes:val("notes")};
+  var err=document.getElementById("err");
+  function bad(m){err.innerHTML='<div class="msg err">'+esc(m)+'</div>'}
+  if(!d.name||!d.address||!d.state||!d.city) return bad("Kripya sab zaroori (*) details bharein.");
+  if(!/^[6-9]\d{9}$/.test(d.mobile)) return bad("Sahi 10 digit mobile number daalein.");
+  if(!/^\d{6}$/.test(d.pin)) return bad("Sahi 6 digit PIN code daalein.");
+  if(d.email && !/^\S+@\S+\.\S+$/.test(d.email)) return bad("Email sahi nahi hai.");
+  var n=parseInt(d.quantity,10); if(!(n>=1&&n<=20)) return bad("Quantity 1 se 20 ke beech rakhein.");
+  d.quantity=n;
+  if(CONFIG.API.indexOf("PASTE_")===0) return bad("Website setup adhura hai (API URL nahi lagaya).");
+  var b=document.getElementById("go"); b.disabled=true; b.textContent="Bhej rahe hain...";
+  fetch(CONFIG.API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
+  .then(function(r){return r.json()}).then(function(r){
+    if(r.success){
+      document.getElementById("fm").innerHTML='<div class="msg good"><div class="big">Order mil gaya!</div>'+
+      '<p>Aapka Order ID: <strong>'+esc(r.orderId)+'</strong><br>Isse sambhal kar rakhein. Hum jaldi hi aapko '+esc(d.mobile)+' par contact karenge.</p></div>'+
+      '<a class="btn dark" href="#shop">Aur shopping karein</a>';
+    } else {bad(r.error||"Order nahi ho paya. Dobara try karein."); b.disabled=false; b.textContent="Order Now"}
+  }).catch(function(){bad("Network problem. Internet check karke dobara try karein."); b.disabled=false; b.textContent="Order Now"});
+}
+
+var PAGES = {
+ about:'<h2>About Us</h2><p><strong>BUYHAVEN</strong> ek online store hai jahan aapko roz ki zaroorat ki cheezein ek hi jagah milti hain: kapde, footwear, electronics, beauty, ghar ka saaman aur grocery.</p><p>Hamara maksad hai achhi quality, saaf keemat aur bharose ka service. Har order ko hum khud confirm karte hain, taaki aapko poori jaankari mile.</p><p>Tagline: <em>One Basket. Endless Choices.</em></p>',
+ contact:'<h2>Contact Us</h2><p>Koi sawal ya order ki madad chahiye? Humse sampark karein.</p><p><strong>Email:</strong> <a href="mailto:'+CONFIG.EMAIL+'">'+CONFIG.EMAIL+'</a><br><strong>Phone / WhatsApp:</strong> '+CONFIG.PHONE+'</p><p>Hum aam taur par 24 ghante ke andar jawab dete hain.</p>',
+ privacy:'<h2>Privacy Policy</h2><p>Hum aapki jaankari (naam, mobile, address, email) sirf aapka order process aur deliver karne ke liye lete hain.</p><ul><li>Aapka data kisi third party ko beche ya share nahi kiya jata, sirf delivery ke liye zaroori hone par chhodkar.</li><li>Aapka data hamari private records mein surakshit rakha jata hai.</li><li>Aap apna data hatwane ke liye humein contact kar sakte hain.</li></ul>',
+ terms:'<h2>Terms &amp; Conditions</h2><ul><li>Website par di gayi keemat aur availability kabhi bhi badal sakti hai.</li><li>Order dene ke baad hum aapko contact karke order confirm karenge. Confirmation ke baad hi order final maana jayega.</li><li>Galat ya adhoori jaankari par order cancel kiya ja sakta hai.</li><li>Product ki photo asli product se thodi alag dikh sakti hai.</li><li>In terms ko hum kabhi bhi update kar sakte hain.</li></ul>',
+ shipping:'<h2>Shipping, Cancellation &amp; Return Policy</h2><h3>Shipping</h3><p>Order confirm hone ke baad hum product bhejte hain. Delivery ka samay aapke area par depend karta hai, aur confirmation ke time aapko bata diya jayega.</p><h3>Cancellation</h3><p>Order ship hone se pehle aap humein contact karke cancel kar sakte hain.</p><h3>Return</h3><p>Agar product kharab ya galat mila ho to delivery ke 48 ghante ke andar humein photo ke saath batayein. Hum replace ya refund mein madad karenge.</p>'
+};
+
+function route(){
+  var h=location.hash.replace(/^#/,"")||"home", parts=h.split("/"), k=parts[0];
+  window.scrollTo(0,0);
+  if(k==="home") pageHome();
+  else if(k==="shop") pageShop("");
+  else if(k==="cat") pageShop(decodeURIComponent(parts.slice(1).join("/")));
+  else if(k==="order") pageOrder(decodeURIComponent(parts.slice(1).join("/")));
+  else if(PAGES[k]) app.innerHTML='<section><div class="wrap text">'+PAGES[k]+'</div></section>';
+  else pageHome();
+}
+window.addEventListener("hashchange",route);
+route();
+loadProducts();
+</script>
+</body>
+</html>
