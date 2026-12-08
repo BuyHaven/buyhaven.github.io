@@ -61,4 +61,12 @@
     new MutationObserver(addTrust).observe(app, { childList: true });
   }
   addTrust();
+
+  // ---- Favicon: browser tab mein chhota BH icon ----
+  var fav = document.createElement("link");
+  fav.rel = "icon";
+  fav.href = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1b2a41"/>' +
+    '<text x="32" y="44" font-size="34" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" fill="#e9a23b">BH</text></svg>');
+  document.head.appendChild(fav);
 })();
