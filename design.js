@@ -6,6 +6,7 @@
   .prod:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(27,42,65,.12)}
   .prod img{transition:transform .3s}
   .prod:hover img{transform:scale(1.04)}
+  .prod img{object-fit:contain;background:#fff;padding:8px;border-bottom:1px solid var(--line)}
   .prod{overflow:hidden}
   .cat{transition:transform .2s,box-shadow .2s}
   .cat:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(27,42,65,.1)}
