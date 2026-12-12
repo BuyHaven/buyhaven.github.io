@@ -43,6 +43,43 @@
   .zimg{max-width:96%;max-height:92%;transition:transform .12s;cursor:zoom-in;user-select:none;-webkit-user-select:none;background:#fff;border-radius:8px}
   .zhint{font-size:.8rem;color:var(--mute);margin-top:6px}
   .pmain{cursor:zoom-in}
+  /* ===== Strawberry theme ===== */
+  :root{--ink:#2a0d19;--bg:#fff6f9;--line:#f1d2dc;--brand:#c2185b;--brand-d:#9a1048;--warm:#ff8fb1;--mute:#7a5563}
+  body{background:var(--bg)}
+  header{background:linear-gradient(90deg,#7d0b36,#c2185b)}
+  .logo span{color:#ffd1e0}
+  nav a{color:#ffe3ec}
+  .hero{display:none}
+  .btn{background:var(--warm);color:#2a0d19}
+  .btn.dark{background:var(--brand);color:#fff}
+  .btn.dark:hover{background:var(--brand-d)}
+  .off{background:#ffe0ea;color:#c2185b}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+  footer{background:var(--ink);color:#f0cbd8}
+  footer a{color:#fff}
+  .cat{border-left-color:var(--brand)}
+  .cat:hover{border-left-color:var(--warm)}
+  .ann{background:#2a0d19;color:#ffd1e0;text-align:center;font-size:.85rem;padding:7px 12px;font-weight:600;letter-spacing:.2px}
+  .bslider{position:relative;overflow:hidden;min-height:280px}
+  .bslide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transition:opacity .6s;color:#fff;pointer-events:none}
+  .bslide.on{opacity:1;z-index:1;pointer-events:auto}
+  .bslide .wrap{width:100%;position:relative;z-index:2}
+  .bslide h1{font-size:clamp(1.8rem,5vw,3.1rem);font-weight:800;margin:0 0 10px}
+  .bslide p{max-width:520px;font-size:1.05rem;color:#ffe3ec;margin:0 0 18px}
+  .bslide .btn{background:#fff;color:var(--brand);padding:13px 26px}
+  .bslide::before{content:"";position:absolute;right:-60px;top:-60px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.10)}
+  .bslide::after{content:"";position:absolute;right:140px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .bs1{background:linear-gradient(120deg,#8e0f3f,#d81b60)}
+  .bs2{background:linear-gradient(120deg,#b0124f,#ff5c8a)}
+  .bs3{background:linear-gradient(120deg,#6d0a30,#c2185b)}
+  .bs4{background:linear-gradient(120deg,#a3134a,#e8457a)}
+  .bnav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:rgba(255,255,255,.85);color:var(--brand);border:0;width:38px;height:38px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer}
+  .bprev{left:10px}.bnext{right:10px}
+  .bdots{position:absolute;bottom:12px;left:0;right:0;text-align:center;z-index:5}
+  .bdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 4px;cursor:pointer;border:0;padding:0}
+  .bdot.on{background:#fff;width:24px;border-radius:6px}
+  @media(max-width:560px){.bslider{min-height:300px}.bnav{display:none}.bslide::before{width:220px;height:220px}}
+  .btn.share{background:#fff;color:#128c4a;border:2px solid #25d366;margin-top:8px}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -239,6 +276,8 @@
     var btn = aff
       ? '<a class="btn dark" href="' + esc2(aff) + '" target="_blank" rel="sponsored nofollow noopener">Buy Now</a>'
       : (ok ? '<a class="btn dark" href="#order/' + encodeURIComponent(p.ProductID) + '">Order Now</a>' : '<button class="btn" disabled>Out of Stock</button>');
+    var shareTxt = p.Name + " - " + rupee(p.Price) + " | BuyHaven " + location.origin + "/#product/" + encodeURIComponent(p.ProductID);
+    var share = '<a class="btn share" href="https://wa.me/?text=' + encodeURIComponent(shareTxt) + '" target="_blank" rel="noopener">Share on WhatsApp</a>';
     var gallery = imgs.length
       ? '<img id="pmain" class="pmain" src="' + esc2(imgs[0]) + '" alt="' + esc2(p.Name) + '">' +
         (imgs.length > 1 ? '<div class="pthumbs">' + imgs.map(function (u, k) {
@@ -257,7 +296,7 @@
       (p.Sizes ? '<p><strong>Sizes:</strong> ' + esc2(p.Sizes) + '</p>' : '') +
       (p.Colours ? '<p><strong>Colours:</strong> ' + esc2(p.Colours) + '</p>' : '') +
       '<div class="pbox">Free delivery &bull; Cash on Delivery &bull; 48 ghante mein replacement request</div>' +
-      btn + '</div></div></div></section>';
+      btn + share + '</div></div></div></section>';
     var pm = document.getElementById("pmain");
     if (pm && pm.tagName === "IMG") pm.onclick = function () { openZoom(pm.src); };
     a.querySelectorAll(".pthumb").forEach(function (t) {
@@ -279,7 +318,95 @@
     renderDetail(id);
   }
 
-  function refresh() { addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); }
+  // ---- Announcement bar (sabse upar) ----
+  if (!document.getElementById("annbar")) {
+    var ann = document.createElement("div");
+    ann.id = "annbar"; ann.className = "ann";
+    ann.textContent = "Free Delivery  |  Cash on Delivery  |  WhatsApp Support";
+    document.body.insertBefore(ann, document.body.firstChild);
+  }
+  var tc = document.createElement("meta"); tc.name = "theme-color"; tc.content = "#c2185b"; document.head.appendChild(tc);
+
+  // ---- Home banner slider (text yahin se badal sakte ho) ----
+  var SLIDES = [
+    { c: "bs1", t: "One Basket.<br>Endless Choices.", s: "Kapde, footwear, electronics, beauty aur ghar ka saaman, sab ek jagah.", b: "Shop All", h: "#shop" },
+    { c: "bs2", t: 'Mega Sale<br><span class="bmaxw">Up to <span class="bmax"></span>% OFF</span>', s: "Chuninda products par bachat. Abhi order karein.", b: "Offers Dekhein", h: "#shop" },
+    { c: "bs3", t: "Free Delivery +<br>Cash on Delivery", s: "Order karo aur delivery par payment karo.", b: "Order Now", h: "#shop" },
+    { c: "bs4", t: "New Arrivals", s: "Naye products abhi aaye hain. Pehle aap dekhein.", b: "Naya Dekhein", h: "#shop" }
+  ];
+  function maxOff() {
+    var m = 0;
+    if (typeof products === "undefined") return 0;
+    products.forEach(function (p) {
+      var sp = Number(p.Price), mr = Number(p.MRP);
+      if (mr > sp && sp > 0) m = Math.max(m, Math.round((mr - sp) / mr * 100));
+    });
+    return m;
+  }
+  function updateMax() {
+    var m = maxOff();
+    document.querySelectorAll("#app .bmax").forEach(function (e) { e.textContent = m; });
+    document.querySelectorAll("#app .bmaxw").forEach(function (e) { e.style.display = m > 0 ? "" : "none"; });
+  }
+  function addBanner() {
+    var hero = document.querySelector("#app .hero");
+    if (!hero || document.querySelector("#app .bslider")) return;
+    var html = '<div class="bslider">' + SLIDES.map(function (x, i) {
+      return '<div class="bslide ' + x.c + (i === 0 ? ' on' : '') + '"><div class="wrap"><h1>' + x.t + '</h1><p>' + x.s + '</p><a class="btn" href="' + x.h + '">' + x.b + '</a></div></div>';
+    }).join("") +
+      '<button type="button" class="bnav bprev" aria-label="Pichla">&lsaquo;</button><button type="button" class="bnav bnext" aria-label="Agla">&rsaquo;</button>' +
+      '<div class="bdots">' + SLIDES.map(function (x, i) { return '<button type="button" class="bdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'; }).join("") + '</div></div>';
+    hero.insertAdjacentHTML("beforebegin", html);
+    var el = document.querySelector("#app .bslider"), idx = 0, timer = null;
+    var slides = el.querySelectorAll(".bslide"), dots = el.querySelectorAll(".bdot");
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach(function (x, i) { x.classList.toggle("on", i === idx); });
+      dots.forEach(function (x, i) { x.classList.toggle("on", i === idx); });
+    }
+    function start() { stop(); timer = setInterval(function () { if (!document.body.contains(el)) { stop(); return; } go(idx + 1); }, 5000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    el.querySelector(".bprev").onclick = function () { go(idx - 1); start(); };
+    el.querySelector(".bnext").onclick = function () { go(idx + 1); start(); };
+    dots.forEach(function (d) { d.onclick = function () { go(Number(d.getAttribute("data-i"))); start(); }; });
+    var sx = null;
+    el.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); start(); }
+      sx = null;
+    }, { passive: true });
+    start();
+  }
+
+  // ---- Sort option (Shop All / category page) ----
+  function addSort() {
+    var tools = document.querySelector("#app .tools");
+    if (!tools || document.getElementById("sortsel")) return;
+    tools.insertAdjacentHTML("beforeend", '<select id="sortsel" aria-label="Sort"><option value="">Sort: Default</option><option value="pa">Price: Low to High</option><option value="pd">Price: High to Low</option><option value="df">Biggest Discount</option></select>');
+    var sel = document.getElementById("sortsel");
+    function key(c) {
+      var nm = c.querySelector(".nm"), p = nm && findByName(nm.textContent);
+      if (!p) return 0;
+      var pr = Number(p.Price) || 0, m = Number(p.MRP) || 0;
+      if (sel.value === "df") return (m > pr && pr > 0) ? (m - pr) / m : 0;
+      return pr;
+    }
+    function sortGrid() {
+      var g = document.querySelector("#res .grid");
+      if (!g || !sel.value) return;
+      var items = [].slice.call(g.children);
+      items.sort(function (a, b) { return (sel.value === "pa") ? key(a) - key(b) : key(b) - key(a); });
+      items.forEach(function (c) { g.appendChild(c); });
+    }
+    sel.onchange = sortGrid;
+    var q = document.getElementById("q"), cf = document.getElementById("cf");
+    if (q) q.addEventListener("input", function () { setTimeout(sortGrid, 0); });
+    if (cf) cf.addEventListener("change", function () { setTimeout(sortGrid, 0); });
+  }
+
+  function refresh() { addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
@@ -290,7 +417,7 @@
   var fav = document.createElement("link");
   fav.rel = "icon";
   fav.href = "data:image/svg+xml," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1b2a41"/>' +
-    '<text x="32" y="44" font-size="34" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" fill="#e9a23b">BH</text></svg>');
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c2185b"/>' +
+    '<text x="32" y="44" font-size="34" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" fill="#ffffff">BH</text></svg>');
   document.head.appendChild(fav);
 })();
