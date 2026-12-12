@@ -87,12 +87,46 @@
     }
   }
 
+  // ---- Featured Products (Sheet ke Featured column mein Yes likha ho) + New Arrivals ----
+  function addFeatured() {
+    if (typeof products === "undefined" || typeof card !== "function") return;
+    var latest = document.getElementById("latest");
+    if (!latest || document.getElementById("featured")) return;
+    var sec = latest.closest("section");
+    if (!sec) return;
+    var h2 = sec.querySelector("h2");
+    if (h2) h2.textContent = "New Arrivals";
+    var f = products.filter(function (p) { return String(p.Featured || "").trim().toLowerCase() === "yes"; }).slice(0, 8);
+    if (!f.length) return;
+    sec.insertAdjacentHTML("beforebegin",
+      '<section id="featured"><div class="wrap"><h2>Featured Products</h2><div class="grid">' + f.map(card).join("") + '</div></div></section>');
+  }
+
+  // ---- Affiliate links (Sheet ke AffiliateLink column mein link ho to Buy Now button) ----
+  function isUrl(u) { return /^https?:\/\//i.test(String(u || "").trim()); }
+  function applyAffiliate() {
+    if (typeof products === "undefined") return;
+    document.querySelectorAll("#app .prod").forEach(function (c) {
+      if (c.dataset.aff) return;
+      var nm = c.querySelector(".nm"), p = nm && findByName(nm.textContent);
+      if (!p || !isUrl(p.AffiliateLink)) return;
+      var b = c.querySelector("a.btn, button.btn");
+      if (b) b.outerHTML = '<a class="btn dark" href="' + esc2(String(p.AffiliateLink).trim()) + '" target="_blank" rel="sponsored nofollow noopener">Buy Now</a>';
+      c.dataset.aff = "1";
+    });
+    var any = products.some(function (p) { return isUrl(p.AffiliateLink); });
+    var fw = document.querySelector("footer .wrap");
+    if (any && fw && !document.getElementById("affnote")) {
+      fw.insertAdjacentHTML("beforeend", '<p id="affnote" style="font-size:.85rem">Disclosure: Kuch links affiliate links hain. Un par se kharidne par humein chhota commission mil sakta hai, aapko koi extra kharcha nahi hota.</p>');
+    }
+  }
+
+  function refresh() { addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
-    new MutationObserver(function () { addTrust(); applyDiscounts(); }).observe(app, { childList: true });
+    new MutationObserver(refresh).observe(app, { childList: true });
   }
-  addTrust();
-  applyDiscounts();
+  refresh();
 
   // ---- Favicon: browser tab mein chhota BH icon ----
   var fav = document.createElement("link");
