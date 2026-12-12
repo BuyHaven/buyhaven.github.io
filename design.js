@@ -23,6 +23,19 @@
   .wa svg{width:30px;height:30px;fill:#fff}
   .mrp{text-decoration:line-through;color:#8a93a3;font-size:.9rem;font-weight:500}
   .off{background:#e3f6ec;color:#15803d;font-size:.75rem;font-weight:800;padding:2px 6px;border-radius:4px;margin-left:2px}
+  .prod:hover .nm{color:var(--brand)}
+  .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  @media(max-width:760px){.pd{grid-template-columns:1fr}}
+  .pmain{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:block}
+  .pthumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pthumb{width:68px;height:68px;object-fit:contain;background:#fff;border:2px solid var(--line);border-radius:8px;padding:3px;cursor:pointer}
+  .pthumb.on{border-color:var(--brand)}
+  .pinfo h1{font-size:1.6rem}
+  .crumbs{font-size:.85rem;color:var(--mute);margin-bottom:14px}
+  .pprice .price{font-size:1.6rem}
+  .pbul{padding-left:18px;margin:6px 0}
+  .pbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.9rem}
+  .pinfo .btn{width:100%;text-align:center;margin-top:6px}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -121,7 +134,78 @@
     }
   }
 
-  function refresh() { addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); }
+  // ---- Product detail page: card par click karne par #product/ID ----
+  function linkCards() {
+    document.querySelectorAll("#app .prod").forEach(function (c) {
+      if (c.dataset.nav) return;
+      var nm = c.querySelector(".nm"), p = nm && findByName(nm.textContent);
+      if (!p) return;
+      c.dataset.nav = "1";
+      c.style.cursor = "pointer";
+      c.addEventListener("click", function (e) {
+        if (e.target.closest("a,button")) return;
+        location.hash = "product/" + encodeURIComponent(p.ProductID);
+      });
+    });
+  }
+
+  function renderDetail(id) {
+    var p = null;
+    for (var i = 0; i < products.length; i++) { if (String(products[i].ProductID) === id) { p = products[i]; break; } }
+    var a = document.getElementById("app");
+    window.scrollTo(0, 0);
+    if (!p) {
+      a.innerHTML = '<section class="pdetail" data-id="' + esc2(id) + '"><div class="wrap"><div class="box"><h2>Product nahi mila</h2><p>Ye product ab available nahi hai.</p><a class="btn dark" href="#shop">Shop All</a></div></div></section>';
+      return;
+    }
+    var imgs = [p.Image, p.Image2, p.Image3, p.Image4].map(function (u) { return String(u || "").trim(); }).filter(isUrl);
+    var av = String(p.Availability || "").toLowerCase();
+    var ok = av.indexOf("out") < 0 && av.indexOf("no") !== 0 && av !== "unavailable";
+    var price = priceHtml(p) || '<span class="price">' + rupee(p.Price) + '</span>';
+    var det = String(p.Details || "").split("|").map(function (x) { return x.trim(); }).filter(Boolean);
+    var aff = isUrl(p.AffiliateLink) ? String(p.AffiliateLink).trim() : "";
+    var btn = aff
+      ? '<a class="btn dark" href="' + esc2(aff) + '" target="_blank" rel="sponsored nofollow noopener">Buy Now</a>'
+      : (ok ? '<a class="btn dark" href="#order/' + encodeURIComponent(p.ProductID) + '">Order Now</a>' : '<button class="btn" disabled>Out of Stock</button>');
+    var gallery = imgs.length
+      ? '<img id="pmain" class="pmain" src="' + esc2(imgs[0]) + '" alt="' + esc2(p.Name) + '">' +
+        (imgs.length > 1 ? '<div class="pthumbs">' + imgs.map(function (u, k) {
+          return '<img class="pthumb' + (k === 0 ? ' on' : '') + '" src="' + esc2(u) + '" data-src="' + esc2(u) + '" alt="Photo ' + (k + 1) + '">';
+        }).join("") + '</div>' : '')
+      : '<div class="noimg pmain">No image</div>';
+    a.innerHTML =
+      '<section class="pdetail" data-id="' + esc2(id) + '"><div class="wrap">' +
+      '<div class="crumbs"><a href="#home">Home</a> / <a href="#cat/' + encodeURIComponent(p.Category) + '">' + esc2(p.Category) + '</a> / ' + esc2(p.Name) + '</div>' +
+      '<div class="pd"><div class="pgal">' + gallery + '</div>' +
+      '<div class="pinfo"><h1>' + esc2(p.Name) + '</h1>' +
+      '<div class="pprice">' + price + '</div>' +
+      '<div class="tag ' + (ok ? 'ok' : 'no') + '" style="margin:6px 0">' + (ok ? 'In Stock' : 'Out of Stock') + '</div>' +
+      '<p>' + esc2(p.Description) + '</p>' +
+      (det.length ? '<ul class="pbul">' + det.map(function (x) { return '<li>' + esc2(x) + '</li>'; }).join("") + '</ul>' : '') +
+      (p.Sizes ? '<p><strong>Sizes:</strong> ' + esc2(p.Sizes) + '</p>' : '') +
+      (p.Colours ? '<p><strong>Colours:</strong> ' + esc2(p.Colours) + '</p>' : '') +
+      '<div class="pbox">Free delivery &bull; Cash on Delivery &bull; 48 ghante mein replacement request</div>' +
+      btn + '</div></div></div></section>';
+    a.querySelectorAll(".pthumb").forEach(function (t) {
+      t.onclick = function () {
+        document.getElementById("pmain").src = t.dataset.src;
+        a.querySelectorAll(".pthumb").forEach(function (x) { x.classList.remove("on"); });
+        t.classList.add("on");
+      };
+    });
+  }
+
+  function addDetail() {
+    var h = location.hash.replace(/^#/, "");
+    if (h.indexOf("product/") !== 0) return;
+    if (typeof products === "undefined" || !products.length) return;
+    var id = decodeURIComponent(h.slice(8));
+    var cur = document.querySelector("#app .pdetail");
+    if (cur && cur.dataset.id === id) return;
+    renderDetail(id);
+  }
+
+  function refresh() { addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
