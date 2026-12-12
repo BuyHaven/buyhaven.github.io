@@ -21,6 +21,8 @@
       box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s}
   .wa:hover{transform:scale(1.08)}
   .wa svg{width:30px;height:30px;fill:#fff}
+  .mrp{text-decoration:line-through;color:#8a93a3;font-size:.9rem;font-weight:500}
+  .off{background:#e3f6ec;color:#15803d;font-size:.75rem;font-weight:800;padding:2px 6px;border-radius:4px;margin-left:2px}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -57,11 +59,40 @@
       hero.insertAdjacentHTML("afterend", trustHtml);
     }
   }
+  // ---- Discount: MRP (J column) > Price ho to kati hui keemat aur % OFF dikhao ----
+  function rupee(v) { var n = Number(v); return isNaN(n) ? v : "\u20B9" + n.toLocaleString("en-IN"); }
+  function esc2(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function priceHtml(p) {
+    var s = Number(p.Price), m = Number(p.MRP);
+    if (!(m > s && s > 0)) return null;
+    var off = Math.round((m - s) / m * 100);
+    return '<span class="price">' + rupee(s) + '</span> <span class="mrp">' + rupee(m) + '</span> <span class="off">' + off + '% OFF</span>';
+  }
+  function findByName(name) {
+    if (typeof products === "undefined") return null;
+    for (var i = 0; i < products.length; i++) { if (String(products[i].Name) === name) return products[i]; }
+    return null;
+  }
+  function applyDiscounts() {
+    document.querySelectorAll("#app .prod").forEach(function (card) {
+      var nm = card.querySelector(".nm"), pr = card.querySelector(".price");
+      if (!nm || !pr || card.querySelector(".mrp")) return;
+      var p = findByName(nm.textContent), h = p && priceHtml(p);
+      if (h) pr.outerHTML = h;
+    });
+    var box = document.querySelector("#app .box > p");
+    if (box && box.querySelector(".price") && !box.querySelector(".mrp")) {
+      var st = box.querySelector("strong"), p2 = st && findByName(st.textContent), h2 = p2 && priceHtml(p2);
+      if (h2) box.querySelector(".price").outerHTML = h2;
+    }
+  }
+
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
-    new MutationObserver(addTrust).observe(app, { childList: true });
+    new MutationObserver(function () { addTrust(); applyDiscounts(); }).observe(app, { childList: true });
   }
   addTrust();
+  applyDiscounts();
 
   // ---- Favicon: browser tab mein chhota BH icon ----
   var fav = document.createElement("link");
