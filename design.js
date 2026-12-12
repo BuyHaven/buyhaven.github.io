@@ -36,6 +36,13 @@
   .pbul{padding-left:18px;margin:6px 0}
   .pbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:.9rem}
   .pinfo .btn{width:100%;text-align:center;margin-top:6px}
+  #zoomov{position:fixed;inset:0;background:rgba(10,15,25,.93);z-index:100;display:flex;flex-direction:column}
+  .zbar{display:flex;justify-content:flex-end;gap:8px;padding:10px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .zbar button{background:#fff;color:#1b2a41;border:0;border-radius:8px;min-width:44px;height:44px;font-weight:700;font-size:1.2rem;font-family:inherit;cursor:pointer;padding:0 12px}
+  .zstage{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
+  .zimg{max-width:96%;max-height:92%;transition:transform .12s;cursor:zoom-in;user-select:none;-webkit-user-select:none;background:#fff;border-radius:8px}
+  .zhint{font-size:.8rem;color:var(--mute);margin-top:6px}
+  .pmain{cursor:zoom-in}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -149,6 +156,71 @@
     });
   }
 
+  // ---- Photo zoom: photo par click, +/- buttons, mouse wheel, pinch, drag ----
+  var zoomEl = null, zoomKey = null;
+  function closeZoom() {
+    if (zoomEl) { zoomEl.remove(); zoomEl = null; document.body.style.overflow = ""; }
+    if (zoomKey) { document.removeEventListener("keydown", zoomKey); zoomKey = null; }
+  }
+  function openZoom(src) {
+    closeZoom();
+    var ov = document.createElement("div");
+    ov.id = "zoomov";
+    ov.innerHTML = '<div class="zbar"><button type="button" data-z="out" aria-label="Zoom out">&minus;</button>' +
+      '<button type="button" data-z="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" data-z="reset">Reset</button>' +
+      '<button type="button" data-z="close" aria-label="Close">&times;</button></div>' +
+      '<div class="zstage"><img class="zimg" src="' + esc2(src) + '" alt="Zoom" draggable="false"></div>';
+    document.body.appendChild(ov);
+    document.body.style.overflow = "hidden";
+    var img = ov.querySelector(".zimg"), stage = ov.querySelector(".zstage");
+    var sc = 1, tx = 0, ty = 0, pts = {}, startDist = 0, startSc = 1, drag = null, moved = false;
+    function apply() { if (sc <= 1) { tx = 0; ty = 0; } img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + sc + ")"; }
+    function setScale(v) { sc = Math.max(1, Math.min(5, v)); apply(); }
+    ov.querySelector(".zbar").addEventListener("click", function (e) {
+      var z = e.target.getAttribute("data-z");
+      if (z === "in") setScale(sc + 0.5);
+      else if (z === "out") setScale(sc - 0.5);
+      else if (z === "reset") { sc = 1; apply(); }
+      else if (z === "close") closeZoom();
+    });
+    stage.addEventListener("wheel", function (e) { e.preventDefault(); setScale(sc + (e.deltaY < 0 ? 0.3 : -0.3)); }, { passive: false });
+    stage.addEventListener("pointerdown", function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pts);
+      if (ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        startDist = Math.hypot(a.x - b.x, a.y - b.y); startSc = sc;
+      } else { drag = { x: e.clientX - tx, y: e.clientY - ty }; moved = false; }
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(pts);
+      if (ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (startDist) { setScale(startSc * d / startDist); moved = true; }
+      } else if (drag && sc > 1) {
+        var nx = e.clientX - drag.x, ny = e.clientY - drag.y;
+        if (Math.abs(nx - tx) + Math.abs(ny - ty) > 3) moved = true;
+        tx = nx; ty = ny; apply();
+      }
+    });
+    function up(e) { delete pts[e.pointerId]; drag = null; startDist = 0; }
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+    img.addEventListener("click", function () {
+      if (moved) { moved = false; return; }
+      setScale(sc > 1 ? 1 : 2.5);
+    });
+    stage.addEventListener("click", function (e) { if (e.target === stage) closeZoom(); });
+    zoomKey = function (e) { if (e.key === "Escape") closeZoom(); };
+    document.addEventListener("keydown", zoomKey);
+    zoomEl = ov;
+  }
+  window.addEventListener("hashchange", closeZoom);
+
   function renderDetail(id) {
     var p = null;
     for (var i = 0; i < products.length; i++) { if (String(products[i].ProductID) === id) { p = products[i]; break; } }
@@ -171,7 +243,7 @@
       ? '<img id="pmain" class="pmain" src="' + esc2(imgs[0]) + '" alt="' + esc2(p.Name) + '">' +
         (imgs.length > 1 ? '<div class="pthumbs">' + imgs.map(function (u, k) {
           return '<img class="pthumb' + (k === 0 ? ' on' : '') + '" src="' + esc2(u) + '" data-src="' + esc2(u) + '" alt="Photo ' + (k + 1) + '">';
-        }).join("") + '</div>' : '')
+        }).join("") + '</div>' : '') + '<div class="zhint">Photo par click karke zoom karein</div>'
       : '<div class="noimg pmain">No image</div>';
     a.innerHTML =
       '<section class="pdetail" data-id="' + esc2(id) + '"><div class="wrap">' +
@@ -186,6 +258,8 @@
       (p.Colours ? '<p><strong>Colours:</strong> ' + esc2(p.Colours) + '</p>' : '') +
       '<div class="pbox">Free delivery &bull; Cash on Delivery &bull; 48 ghante mein replacement request</div>' +
       btn + '</div></div></div></section>';
+    var pm = document.getElementById("pmain");
+    if (pm && pm.tagName === "IMG") pm.onclick = function () { openZoom(pm.src); };
     a.querySelectorAll(".pthumb").forEach(function (t) {
       t.onclick = function () {
         document.getElementById("pmain").src = t.dataset.src;
