@@ -153,6 +153,19 @@
   .catbar a{padding:10px 13px;font-size:.88rem}
   @media(min-width:761px){.catbar .wrap{flex-wrap:wrap;overflow:visible;gap:0 2px}}
   @media(max-width:760px){.catbar .wrap{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);padding-right:30px}}
+  /* ===== Bold strawberry header + single search bar ===== */
+  :root{--bg:#fdf2f6}
+  header{background:linear-gradient(90deg,#a80f4a,#d6245c 55%,#ff5c8a);box-shadow:0 3px 14px rgba(168,15,74,.25)}
+  .logo{color:#fff}.logo span{color:#ffd9e5}
+  nav a{color:#fff}nav a:hover{background:rgba(255,255,255,.2);color:#fff}
+  .hsearch{border:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .hsearch button{background:#8e0d3f}
+  .catbar{background:#fff}
+  .ann{background:#3d0b22;color:#ffd1e0}
+  .ann .hi{color:#ffd1e0}
+  footer{background:#3d0b22;color:#f3c9d8}
+  .tools #q{display:none}
+  .tools select{flex:1;min-width:180px}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
