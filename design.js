@@ -94,6 +94,35 @@
   .sbadge.bad{background:#fde8e8;color:#9b1c1c}
   .sbadge.okk{background:#e3f6ec;color:#15803d}
   .trkbox{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:#fff}
+  /* ===== Wider layout + spacing polish ===== */
+  .wrap,.bar{max-width:1400px}
+  .wrap{padding:0 clamp(16px,3vw,44px)}
+  .bar{padding:14px clamp(16px,3vw,44px);gap:20px}
+  .logo{font-size:1.65rem}
+  nav a{padding:8px 14px;border-radius:8px}
+  section{padding:clamp(28px,4vw,56px) 0}
+  h2{font-size:clamp(1.45rem,2.4vw,2rem);margin-bottom:.8em}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(14px,2vw,28px)}
+  .cats{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .cat{padding:22px 20px;font-size:1.02rem;border-radius:12px}
+  .prod{border-radius:14px}
+  .prod .in{padding:14px 16px 16px;gap:6px}
+  .prod .nm{font-size:1.02rem}
+  .prod .ds{font-size:.9rem}
+  .prod .btn{margin-top:10px}
+  .bslider{min-height:clamp(300px,34vw,470px)}
+  .bslide h1{font-size:clamp(2rem,4.6vw,3.9rem)}
+  .bslide p{font-size:clamp(1rem,1.5vw,1.25rem);max-width:660px}
+  .bslide::before{width:clamp(240px,30vw,540px);height:clamp(240px,30vw,540px)}
+  .bslide .btn{padding:14px 30px;font-size:1.05rem}
+  .trust .wrap{padding-top:22px;padding-bottom:22px;gap:20px}
+  .pd{gap:clamp(24px,4vw,60px)}
+  .pinfo h1{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+  .box{max-width:780px;padding:clamp(18px,3vw,32px)}
+  .text p,.text li{max-width:900px}
+  .tools{gap:14px;margin-bottom:24px}
+  footer{padding:44px 0 30px}
+  .fcols{gap:32px}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
