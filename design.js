@@ -406,7 +406,73 @@
     if (cf) cf.addEventListener("change", function () { setTimeout(sortGrid, 0); });
   }
 
-  function refresh() { addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
+  // ---- Return / Replacement Request page (#return-request) ----
+  var RR_REASONS = ["Wrong product delivered", "Product received in damaged condition", "Missing item in the order", "Defective or non-functional product", "Product significantly different from description", "Other (details mein likhein)"];
+  function waLink(msg) {
+    return digits.length >= 11 ? "https://wa.me/" + digits + "?text=" + encodeURIComponent(msg) : "";
+  }
+  function renderReturnForm(pre) {
+    var a = document.getElementById("app");
+    window.scrollTo(0, 0);
+    a.innerHTML = '<section class="rrform"><div class="wrap"><div class="box">' +
+      '<h2>Return / Replacement Request</h2>' +
+      '<p>Product mein koi problem ho to yahan request karein. Request delivery ke <strong>48 ghante ke andar</strong> karein. Hamari team 24 ghante mein aapse contact karegi. Details ke liye <a href="#returns">Return &amp; Replacement Policy</a> dekhein.</p>' +
+      '<div id="rrf">' +
+      '<label>Order ID *</label><input id="rr_oid" maxlength="30" placeholder="Jaise BH261210-1002" value="' + esc2(pre || "") + '">' +
+      '<label>Order ke time diya gaya mobile number *</label><input id="rr_mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">' +
+      '<label>Aap kya chahte hain? *</label><select id="rr_type"><option value="Replacement">Replacement (product badalna)</option><option value="Return">Return (refund ke liye)</option></select>' +
+      '<label>Reason *</label><select id="rr_reason">' + RR_REASONS.map(function (r) { return '<option>' + esc2(r) + '</option>'; }).join("") + '</select>' +
+      '<label>Problem ki details *</label><textarea id="rr_det" rows="4" maxlength="500" placeholder="Kya problem hai, kaunsa hissa kharab hai ya kya galat aaya, yahan likhein"></textarea>' +
+      '<div class="pbox">Photos ya unboxing video request submit karne ke baad <strong>WhatsApp par</strong> bhejein (Request ID ke saath). Isse approval jaldi milta hai.</div>' +
+      '<div id="rr_err"></div><button type="button" class="btn dark" id="rr_go">Submit Request</button>' +
+      '</div></div></div></section>';
+    var go = document.getElementById("rr_go");
+    go.onclick = function () {
+      var err = document.getElementById("rr_err");
+      function bad(m) { err.innerHTML = '<div class="msg err">' + esc2(m) + '</div>'; }
+      function v(id) { return document.getElementById(id).value.trim(); }
+      var d = { action: "return", orderId: v("rr_oid").toUpperCase(), mobile: v("rr_mob"), type: v("rr_type"), reason: v("rr_reason"), details: v("rr_det") };
+      if (!/^BH[0-9]{6}-[0-9]{3,6}$/.test(d.orderId)) return bad("Sahi Order ID daalein (jaise BH261210-1002).");
+      if (!/^[6-9][0-9]{9}$/.test(d.mobile)) return bad("Sahi 10 digit mobile number daalein.");
+      if (d.details.length < 10) return bad("Kripya problem ki thodi details likhein (kam se kam 10 akshar).");
+      if (CONFIG.API.indexOf("PASTE_") === 0) return bad("Website setup adhura hai.");
+      go.disabled = true; go.textContent = "Bhej rahe hain...";
+      fetch(CONFIG.API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r.success) { bad(r.error || "Request submit nahi hui. Dobara try karein."); go.disabled = false; go.textContent = "Submit Request"; return; }
+          var wa = waLink("Hello BuyHaven, meri " + d.type + " request ke liye photos/video bhej raha hoon. Request ID: " + r.requestId + ", Order ID: " + d.orderId);
+          document.getElementById("rrf").innerHTML =
+            '<div class="msg good"><div class="big">' + (r.duplicate ? 'Request pehle se darj hai' : 'Request mil gayi!') + '</div>' +
+            '<p>Request ID: <strong>' + esc2(r.requestId) + '</strong><br>Order ID: <strong>' + esc2(d.orderId) + '</strong>' + (r.productName ? '<br>Product: ' + esc2(r.productName) : '') + '<br>Type: ' + esc2(d.type) + '</p></div>' +
+            '<h3>Aage kya hoga</h3><ol class="pbul"><li>Hamari team 24 ghante ke andar aapko phone ya WhatsApp par contact karegi.</li>' +
+            '<li>Photos ya unboxing video WhatsApp par Request ID ke saath bhejein.</li>' +
+            '<li>Request approve hone par pickup ya replacement arrange kiya jayega.</li></ol>' +
+            (wa ? '<a class="btn dark" href="' + esc2(wa) + '" target="_blank" rel="noopener">WhatsApp par photos bhejein</a>' : '') +
+            '<p style="margin-top:12px"><a href="#shop">Shopping jaari rakhein</a></p>';
+        })
+        .catch(function () { bad("Network problem. Internet check karke dobara try karein."); go.disabled = false; go.textContent = "Submit Request"; });
+    };
+  }
+  function addReturnPage() {
+    var h = location.hash.replace(/^#/, "");
+    if (h.indexOf("return-request") !== 0) return false;
+    if (!document.querySelector("#app .rrform")) renderReturnForm(decodeURIComponent(h.split("/")[1] || ""));
+    return true;
+  }
+  function addReturnLinks() {
+    var nav = document.querySelector("header nav");
+    if (nav && !nav.querySelector('a[href="#return-request"]')) nav.insertAdjacentHTML("beforeend", '<a href="#return-request">Return / Replace</a>');
+    var fl = document.querySelector('footer a[href="#returns"]');
+    if (fl && !document.querySelector('footer a[href="#return-request"]')) fl.insertAdjacentHTML("afterend", '<a href="#return-request">Return / Replacement Request</a>');
+    var t = document.querySelector("#app .text");
+    var h2 = t && t.querySelector("h2");
+    if (t && h2 && /^(Return|Refund)/.test(h2.textContent) && !t.querySelector(".rrcta")) {
+      t.insertAdjacentHTML("beforeend", '<p class="rrcta" style="margin-top:18px"><a class="btn dark" href="#return-request">Return / Replacement Request karein</a></p>');
+    }
+  }
+
+  function refresh() { addReturnLinks(); if (addReturnPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
