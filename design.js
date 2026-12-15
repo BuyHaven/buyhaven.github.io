@@ -94,35 +94,43 @@
   .sbadge.bad{background:#fde8e8;color:#9b1c1c}
   .sbadge.okk{background:#e3f6ec;color:#15803d}
   .trkbox{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:#fff}
-  /* ===== Wider layout + spacing polish ===== */
-  .wrap,.bar{max-width:1400px}
-  .wrap{padding:0 clamp(16px,3vw,44px)}
-  .bar{padding:14px clamp(16px,3vw,44px);gap:20px}
-  .logo{font-size:1.65rem}
-  nav a{padding:8px 14px;border-radius:8px}
-  section{padding:clamp(28px,4vw,56px) 0}
-  h2{font-size:clamp(1.45rem,2.4vw,2rem);margin-bottom:.8em}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(14px,2vw,28px)}
-  .cats{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-  .cat{padding:22px 20px;font-size:1.02rem;border-radius:12px}
-  .prod{border-radius:14px}
-  .prod .in{padding:14px 16px 16px;gap:6px}
-  .prod .nm{font-size:1.02rem}
-  .prod .ds{font-size:.9rem}
-  .prod .btn{margin-top:10px}
-  .bslider{min-height:clamp(300px,34vw,470px)}
-  .bslide h1{font-size:clamp(2rem,4.6vw,3.9rem)}
-  .bslide p{font-size:clamp(1rem,1.5vw,1.25rem);max-width:660px}
-  .bslide::before{width:clamp(240px,30vw,540px);height:clamp(240px,30vw,540px)}
-  .bslide .btn{padding:14px 30px;font-size:1.05rem}
-  .trust .wrap{padding-top:22px;padding-bottom:22px;gap:20px}
-  .pd{gap:clamp(24px,4vw,60px)}
-  .pinfo h1{font-size:clamp(1.6rem,2.6vw,2.3rem)}
-  .box{max-width:780px;padding:clamp(18px,3vw,32px)}
-  .text p,.text li{max-width:900px}
-  .tools{gap:14px;margin-bottom:24px}
-  footer{padding:44px 0 30px}
-  .fcols{gap:32px}
+  /* ===== Marketplace look ===== */
+  :root{--ink:#1f1f2b;--bg:#f4f4f8;--line:#e8e8ef;--brand:#d6245c;--brand-d:#b01948;--warm:#ffe4ec;--mute:#6b6b7b}
+  body{background:var(--bg)}
+  header{background:#fff;color:var(--ink);box-shadow:0 2px 12px rgba(31,31,43,.08)}
+  .logo{color:var(--ink)}.logo span{color:var(--brand)}
+  nav a{color:#3a3a4a}nav a:hover{background:#fdeaf1;color:var(--brand)}
+  .hsearch{flex:1;min-width:220px;max-width:620px;display:flex;border:2px solid var(--brand);border-radius:10px;overflow:hidden;background:#fff}
+  .hsearch input{border:0;border-radius:0;padding:11px 14px;min-width:0}
+  .hsearch input:focus{outline:0;border:0}
+  .hsearch button{background:var(--brand);color:#fff;border:0;padding:0 18px;font-size:1.05rem;cursor:pointer}
+  @media(max-width:760px){.hsearch{order:3;flex:1 1 100%;max-width:none}}
+  .catbar{border-top:1px solid var(--line);background:#fff}
+  .catbar .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:0;padding-bottom:0;scrollbar-width:none}
+  .catbar a{flex:0 0 auto;padding:11px 14px;font-size:.9rem;font-weight:600;color:#3a3a4a;border-bottom:3px solid transparent;white-space:nowrap}
+  .catbar a:hover{color:var(--brand)}
+  .catbar a.on{color:var(--brand);border-bottom-color:var(--brand)}
+  .catbar .hi{display:none}
+  .btn{background:var(--brand);color:#fff;border-radius:10px}
+  .btn:hover{background:var(--brand-d);filter:none}
+  .prod{background:#fff;border:1px solid var(--line);border-radius:12px;position:relative}
+  .prod:hover{box-shadow:0 12px 28px rgba(31,31,43,.12)}
+  .prod .in{padding:12px 14px 14px}
+  .prod .nm{font-weight:600;font-size:.98rem;color:var(--ink)}
+  .prod .ct{text-transform:uppercase;letter-spacing:.4px;font-size:.7rem;color:var(--mute)}
+  .price{color:var(--ink);font-size:1.2rem;font-weight:800}
+  .off{background:none;color:#16a34a;padding:0;font-size:.85rem;font-weight:700;margin-left:4px}
+  .dbadge{position:absolute;top:10px;left:10px;z-index:2;background:var(--brand);color:#fff;font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:6px}
+  .tag.ok{color:#16a34a}
+  section h2::before{content:"";display:inline-block;width:5px;height:1em;background:var(--brand);border-radius:3px;margin-right:10px;vertical-align:-.12em}
+  .cat{background:#fff;border:1px solid var(--line);border-radius:12px}
+  .cat:hover{border-color:var(--brand);box-shadow:0 6px 16px rgba(214,36,92,.15)}
+  .catico{display:flex;align-items:center;gap:12px}
+  .cic{width:44px;height:44px;border-radius:50%;background:#fdeaf1;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:0 0 auto}
+  .ann{background:var(--brand);color:#fff}
+  .ann .hi{color:#fff}
+  .trust{border-bottom:1px solid var(--line)}
+  footer{background:#1f1f2b}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -178,7 +186,10 @@
       var nm = card.querySelector(".nm"), pr = card.querySelector(".price");
       if (!nm || !pr || card.querySelector(".mrp")) return;
       var p = findByName(nm.textContent), h = p && priceHtml(p);
-      if (h) pr.outerHTML = h;
+      if (h) {
+        pr.outerHTML = h;
+        card.insertAdjacentHTML("afterbegin", '<span class="dbadge">' + Math.round((Number(p.MRP) - Number(p.Price)) / Number(p.MRP) * 100) + '% OFF</span>');
+      }
     });
     var box = document.querySelector("#app .box > p");
     if (box && box.querySelector(".price") && !box.querySelector(".mrp")) {
@@ -633,7 +644,50 @@
     new MutationObserver(addTrackLinkToSuccess).observe(appEl, { childList: true, subtree: true });
   }
 
-  function refresh() { addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
+  // ---- Header search + category bar (marketplace style) ----
+  function addHeaderExtras() {
+    var hd = document.querySelector("header");
+    if (!hd || document.getElementById("hsearch")) return;
+    var nav = hd.querySelector(".bar nav");
+    if (!nav || typeof CATS === "undefined") return;
+    nav.insertAdjacentHTML("beforebegin", '<form id="hsearch" class="hsearch" role="search"><input id="hq" type="search" placeholder="Search for products..." aria-label="Search"><button type="submit" aria-label="Search">&#128269;</button></form>');
+    document.getElementById("hsearch").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.__pendingQ = document.getElementById("hq").value.trim();
+      if (location.hash === "#shop") applyPendingSearch(); else location.hash = "shop";
+    });
+    hd.insertAdjacentHTML("beforeend", '<div class="catbar"><div class="wrap"><a href="#shop">All</a>' +
+      CATS.map(function (c) { return '<a href="#cat/' + encodeURIComponent(c) + '">' + esc2(c) + '</a>'; }).join("") + '</div></div>');
+  }
+  function applyPendingSearch() {
+    if (window.__pendingQ === undefined) return;
+    var q = document.getElementById("q");
+    if (!q) return;
+    q.value = window.__pendingQ;
+    window.__pendingQ = undefined;
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  function markCatbar() {
+    document.querySelectorAll(".catbar a").forEach(function (a) {
+      a.classList.toggle("on", a.getAttribute("href") === location.hash);
+    });
+  }
+  var CAT_ICONS = { "Men's Clothing": "\uD83D\uDC54", "Women's Clothing": "\uD83D\uDC57", "Kids' Clothing": "\uD83E\uDDF8", "Footwear & Accessories": "\uD83D\uDC5F", "Electronics & Gadgets": "\uD83C\uDFA7", "Beauty & Personal Care": "\uD83D\uDC84", "Home & Kitchen": "\uD83C\uDFE0", "Grocery & Daily Needs": "\uD83D\uDED2", "Jewellery": "\uD83D\uDC8D" };
+  function addCatIcons() {
+    document.querySelectorAll("#app a.cat").forEach(function (a) {
+      if (a.querySelector(".cic")) return;
+      var t = a.textContent.trim();
+      for (var k in CAT_ICONS) {
+        if (t.indexOf(k) === 0) {
+          a.insertAdjacentHTML("afterbegin", '<span class="cic">' + CAT_ICONS[k] + '</span>');
+          a.classList.add("catico");
+          break;
+        }
+      }
+    });
+  }
+
+  function refresh() { addHeaderExtras(); markCatbar(); addCatIcons(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
