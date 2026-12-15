@@ -1,6 +1,9 @@
 /* BUYHAVEN: English + Hindi. English upar, Hindi neeche ya bracket mein.
    Naya text jodna ho to neeche D list mein ["English text", "हिंदी"] ki line jodo. */
 (function () {
+  // true = English + Hindi dono, false = sirf English (Hinglish text bhi English ban jata hai)
+  var SHOW_HINDI = false;
+
   var D = [
     // Menu, footer
     ["Home", "होम"], ["Shop All", "सभी उत्पाद"], ["About Us", "हमारे बारे में"], ["Contact Us", "संपर्क करें"],
@@ -154,12 +157,14 @@
     ".bslide h1 .hi{font-size:.42em;font-weight:600;margin-top:8px;opacity:.95}.bslide p .hi{font-size:.88em;margin-top:4px}.bslide .btn .hi{font-size:.72em}" +
     ".trust .hi{font-size:.78rem}.ann .hi{display:inline;margin-left:6px}footer .hi{opacity:.85}.pbox .hi{margin-top:6px}";
   var st = document.createElement("style");
-  st.textContent = css;
+  st.textContent = SHOW_HINDI ? css : ".hi{display:none!important}";
   document.head.appendChild(st);
-  var fl = document.createElement("link");
-  fl.rel = "stylesheet";
-  fl.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&display=swap";
-  document.head.appendChild(fl);
+  if (SHOW_HINDI) {
+    var fl = document.createElement("link");
+    fl.rel = "stylesheet";
+    fl.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&display=swap";
+    document.head.appendChild(fl);
+  }
 
   function inBi(n) {
     for (var p = n.parentNode; p && p !== document.body; p = p.parentNode) {
@@ -196,6 +201,11 @@
     }
     if (en !== null) {
       var lead = text.match(/^\s*/)[0], trail = text.match(/\s*$/)[0];
+      if (!SHOW_HINDI) {
+        var nv = lead + en + trail;
+        if (tn.nodeValue !== nv) tn.nodeValue = nv;
+        return;
+      }
       if (isInline(par, t)) { tn.nodeValue = lead + bracket(t, en, hi) + trail; return; }
       var wrap = document.createElement("span");
       wrap.className = "bi";
@@ -209,6 +219,7 @@
       if (trail) par.insertBefore(document.createTextNode(trail), wrap.nextSibling);
       return;
     }
+    if (!SHOW_HINDI) return;
     var out = text;
     for (var k = 0; k < INL.length; k++) {
       if (out.indexOf(INL[k][0]) > -1) out = out.split(INL[k][0]).join(INL[k][1]);
@@ -228,7 +239,7 @@
       if (el.dataset.ph) return;
       el.dataset.ph = "1";
       var d = map[el.getAttribute("placeholder")];
-      if (d) el.setAttribute("placeholder", (d[2] || d[0]) + " (" + d[1] + ")");
+      if (d) el.setAttribute("placeholder", SHOW_HINDI ? (d[2] || d[0]) + " (" + d[1] + ")" : (d[2] || d[0]));
     });
   }
 
