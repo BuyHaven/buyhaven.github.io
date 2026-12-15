@@ -80,6 +80,20 @@
   .bdot.on{background:#fff;width:24px;border-radius:6px}
   @media(max-width:560px){.bslider{min-height:300px}.bnav{display:none}.bslide::before{width:220px;height:220px}}
   .btn.share{background:#fff;color:#128c4a;border:2px solid #25d366;margin-top:8px}
+  .tl{list-style:none;margin:12px 0;padding:0}
+  .tl li{position:relative;padding:0 0 14px 30px;color:#9a8a92;font-weight:500}
+  .tl li::before{content:"";position:absolute;left:9px;top:20px;bottom:-2px;width:2px;background:var(--line)}
+  .tl li:last-child::before{display:none}
+  .tl .dot{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+  .tl li.done{color:var(--ink)}
+  .tl li.done .dot{background:var(--brand);border-color:var(--brand)}
+  .tl li.done::before{background:var(--brand)}
+  .tl li.cur{color:var(--brand);font-weight:800}
+  .tl li.cur .dot{background:#fff;border-color:var(--brand);box-shadow:0 0 0 4px #ffd9e5}
+  .sbadge{display:inline-block;background:#ffe0ea;color:#c2185b;font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px}
+  .sbadge.bad{background:#fde8e8;color:#9b1c1c}
+  .sbadge.okk{background:#e3f6ec;color:#15803d}
+  .trkbox{border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;background:#fff}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -472,7 +486,125 @@
     }
   }
 
-  function refresh() { addReturnLinks(); if (addReturnPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
+  // ---- Track Order page (#track): order status + return/replacement status ----
+  var ORDER_STEPS = ["New Order", "Contacted", "Confirmed", "Processing", "Shipped", "Delivered"];
+  var ORDER_MSG = {
+    "New Order": "Aapka order mil gaya hai. Hamari team jaldi aapse contact karegi.",
+    "Contacted": "Hamari team ne aapse contact kiya hai. Order confirm hone ka intezaar hai.",
+    "Confirmed": "Aapka order confirm ho gaya hai.",
+    "Processing": "Aapka order taiyaar kiya ja raha hai.",
+    "Shipped": "Aapka order ship ho gaya hai aur raste mein hai.",
+    "Delivered": "Aapka order deliver ho gaya hai. Dhanyavaad!",
+    "Cancelled": "Ye order cancel ho chuka hai. Zyada jaankari ke liye humse contact karein."
+  };
+  var RET_MSG = {
+    "Requested": "Aapki request mil gayi hai.",
+    "Under Review": "Hamari team aapki request dekh rahi hai.",
+    "Approved": "Aapki request approve ho gayi hai.",
+    "Pickup Scheduled": "Product ka pickup schedule ho gaya hai.",
+    "Replacement Shipped": "Aapka replacement product bhej diya gaya hai.",
+    "Refunded": "Aapka refund process ho gaya hai.",
+    "Completed": "Aapki request poori ho gayi hai.",
+    "Rejected": "Aapki request approve nahi ho payi. Details ke liye humse contact karein."
+  };
+  function retSteps(type) {
+    return ["Requested", "Under Review", "Approved", "Pickup Scheduled", type === "Return" ? "Refunded" : "Replacement Shipped", "Completed"];
+  }
+  function tlHtml(steps, cur) {
+    var idx = steps.indexOf(cur);
+    if (idx < 0) return "";
+    return '<ol class="tl">' + steps.map(function (st, i) {
+      var cls = i < idx ? "done" : (i === idx ? "cur" : "");
+      if (idx === steps.length - 1) cls = "done";
+      return '<li class="' + cls + '"><span class="dot"></span>' + esc2(st) + '</li>';
+    }).join("") + '</ol>';
+  }
+  function badge(st) {
+    var cls = (st === "Cancelled" || st === "Rejected") ? "bad" : ((st === "Delivered" || st === "Completed" || st === "Refunded") ? "okk" : "");
+    return '<span class="sbadge ' + cls + '">' + esc2(st) + '</span>';
+  }
+  function trackResultHtml(r) {
+    var o = r.order, h = '<div class="trkbox"><h3 style="margin-top:0">Order ' + esc2(o.orderId) + '</h3>' +
+      '<p>' + esc2(o.product) + (o.quantity ? ' &times; ' + esc2(o.quantity) : '') +
+      (o.size ? ' | Size: ' + esc2(o.size) : '') + (o.colour ? ' | Colour: ' + esc2(o.colour) : '') +
+      '<br><span style="color:var(--mute)">Order date: ' + esc2(o.date) + '</span></p>' +
+      '<p>Status: ' + badge(o.status) + '</p><p>' + esc2(ORDER_MSG[o.status] || "") + '</p>' + tlHtml(ORDER_STEPS, o.status);
+    if (o.courier || o.trackingId) {
+      h += '<div class="pbox"><strong>Courier details</strong><br>' + (o.courier ? 'Courier: ' + esc2(o.courier) + '<br>' : '') +
+        (o.trackingId ? 'Tracking ID: ' + esc2(o.trackingId) : '') + '</div>';
+      if (isUrl(o.trackingLink)) h += '<a class="btn dark" href="' + esc2(o.trackingLink) + '" target="_blank" rel="noopener">Courier site par track karein</a>';
+    }
+    h += '<p style="color:var(--mute);font-size:.85rem;margin-top:10px">Last updated: ' + esc2(o.updated) + '</p></div>';
+    if (r.ret) {
+      var q = r.ret;
+      h += '<div class="trkbox"><h3 style="margin-top:0">' + esc2(q.type) + ' Request ' + esc2(q.requestId) + '</h3>' +
+        '<p>Reason: ' + esc2(q.reason) + '</p><p>Status: ' + badge(q.status) + '</p><p>' + esc2(RET_MSG[q.status] || "") + '</p>' +
+        (q.message ? '<div class="pbox"><strong>Team ka message:</strong><br>' + esc2(q.message) + '</div>' : '') +
+        tlHtml(retSteps(q.type), q.status) +
+        '<p style="color:var(--mute);font-size:.85rem">Last updated: ' + esc2(q.updated) + '</p></div>';
+    } else {
+      h += '<p><a href="#return-request/' + encodeURIComponent(o.orderId) + '">Is order ke liye Return / Replacement request karein</a></p>';
+    }
+    var wa = waLink("Hello BuyHaven, mujhe order " + o.orderId + " ke baare mein madad chahiye.");
+    if (wa) h += '<a class="btn share" href="' + esc2(wa) + '" target="_blank" rel="noopener">WhatsApp par madad lein</a>';
+    return h;
+  }
+  function renderTrackPage(pre) {
+    var a = document.getElementById("app");
+    window.scrollTo(0, 0);
+    a.innerHTML = '<section class="trkpage"><div class="wrap"><div class="box">' +
+      '<h2>Track Your Order</h2><p>Apna Order ID aur order ke time diya mobile number daalein. Order aur Return / Replacement dono ka status yahan dikhega.</p>' +
+      '<label>Order ID *</label><input id="tk_oid" maxlength="30" placeholder="Jaise BH261210-1002" value="' + esc2(pre || "") + '">' +
+      '<label>Mobile number *</label><input id="tk_mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">' +
+      '<div id="tk_err"></div><button type="button" class="btn dark" id="tk_go">Track Order</button>' +
+      '<div id="tk_res"></div></div></div></section>';
+    var go = document.getElementById("tk_go");
+    go.onclick = function () {
+      var err = document.getElementById("tk_err"), res = document.getElementById("tk_res");
+      function bad(m) { err.innerHTML = '<div class="msg err">' + esc2(m) + '</div>'; }
+      err.innerHTML = ""; res.innerHTML = "";
+      var d = { action: "track", orderId: document.getElementById("tk_oid").value.trim().toUpperCase(), mobile: document.getElementById("tk_mob").value.trim() };
+      if (!/^BH[0-9]{6}-[0-9]{3,6}$/.test(d.orderId)) return bad("Sahi Order ID daalein (jaise BH261210-1002).");
+      if (!/^[6-9][0-9]{9}$/.test(d.mobile)) return bad("Sahi 10 digit mobile number daalein.");
+      if (CONFIG.API.indexOf("PASTE_") === 0) return bad("Website setup adhura hai.");
+      go.disabled = true; go.textContent = "Dhoondh rahe hain...";
+      fetch(CONFIG.API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          go.disabled = false; go.textContent = "Track Order";
+          if (!r.success) return bad(r.error || "Order nahi mila.");
+          res.innerHTML = trackResultHtml(r);
+        })
+        .catch(function () { go.disabled = false; go.textContent = "Track Order"; bad("Network problem. Dobara try karein."); });
+    };
+  }
+  function addTrackPage() {
+    var h = location.hash.replace(/^#/, "");
+    if (h.indexOf("track") !== 0) return false;
+    if (h !== "track" && h.indexOf("track/") !== 0) return false;
+    if (!document.querySelector("#app .trkpage")) renderTrackPage(decodeURIComponent(h.split("/")[1] || ""));
+    return true;
+  }
+  function addTrackLinks() {
+    var nav = document.querySelector("header nav");
+    if (nav && !nav.querySelector('a[href="#track"]')) nav.insertAdjacentHTML("beforeend", '<a href="#track">Track Order</a>');
+    var fl = document.querySelector('footer a[href="#contact"]');
+    if (fl && !document.querySelector('footer a[href="#track"]')) fl.insertAdjacentHTML("afterend", '<a href="#track">Track Order</a>');
+  }
+  // Order success box mein "Order track karein" link
+  function addTrackLinkToSuccess() {
+    var g = document.querySelector("#fm .msg.good");
+    if (!g || g.querySelector(".trklink")) return;
+    var st = g.querySelector("strong");
+    if (!st) return;
+    g.insertAdjacentHTML("beforeend", '<p class="trklink"><a href="#track/' + encodeURIComponent(st.textContent) + '">Order track karein</a></p>');
+  }
+  var appEl = document.getElementById("app");
+  if (appEl && window.MutationObserver) {
+    new MutationObserver(addTrackLinkToSuccess).observe(appEl, { childList: true, subtree: true });
+  }
+
+  function refresh() { addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
