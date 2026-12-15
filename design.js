@@ -149,6 +149,10 @@
   .bs4{background:linear-gradient(120deg,#ff7043,#d81b60)}
   section{padding:28px 0}
   h2{font-size:1.35rem}
+  /* ===== Category bar: kate nahi, poori dikhe ===== */
+  .catbar a{padding:10px 13px;font-size:.88rem}
+  @media(min-width:761px){.catbar .wrap{flex-wrap:wrap;overflow:visible;gap:0 2px}}
+  @media(max-width:760px){.catbar .wrap{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);padding-right:30px}}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
