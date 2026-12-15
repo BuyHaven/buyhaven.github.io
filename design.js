@@ -336,17 +336,17 @@
   if (!document.getElementById("annbar")) {
     var ann = document.createElement("div");
     ann.id = "annbar"; ann.className = "ann";
-    ann.textContent = "Free Delivery  |  Cash on Delivery  |  WhatsApp Support";
+    ann.innerHTML = 'Free Delivery  |  Cash on Delivery  |  WhatsApp Support <span class="hi">&bull; मुफ़्त डिलीवरी | कैश ऑन डिलीवरी | व्हाट्सऐप सहायता</span>';
     document.body.insertBefore(ann, document.body.firstChild);
   }
   var tc = document.createElement("meta"); tc.name = "theme-color"; tc.content = "#c2185b"; document.head.appendChild(tc);
 
   // ---- Home banner slider (text yahin se badal sakte ho) ----
   var SLIDES = [
-    { c: "bs1", t: "One Basket.<br>Endless Choices.", s: "Kapde, footwear, electronics, beauty aur ghar ka saaman, sab ek jagah.", b: "Shop All", h: "#shop" },
-    { c: "bs2", t: 'Mega Sale<br><span class="bmaxw">Up to <span class="bmax"></span>% OFF</span>', s: "Chuninda products par bachat. Abhi order karein.", b: "Offers Dekhein", h: "#shop" },
-    { c: "bs3", t: "Free Delivery +<br>Cash on Delivery", s: "Order karo aur delivery par payment karo.", b: "Order Now", h: "#shop" },
-    { c: "bs4", t: "New Arrivals", s: "Naye products abhi aaye hain. Pehle aap dekhein.", b: "Naya Dekhein", h: "#shop" }
+    { c: "bs1", t: "One Basket.<br>Endless Choices.", th: "एक टोकरी, अनगिनत विकल्प।", s: "Clothing, footwear, electronics, beauty and home essentials, all in one place.", sh: "कपड़े, जूते, इलेक्ट्रॉनिक्स, ब्यूटी और घर का सामान, सब एक ही जगह।", b: "Shop All", bh: "सभी देखें", h: "#shop" },
+    { c: "bs2", t: 'Mega Sale<br><span class="bmaxw">Up to <span class="bmax"></span>% OFF</span>', th: 'मेगा सेल: <span class="bmaxw"><span class="bmax"></span>% तक की छूट</span>', s: "Savings on selected products. Order now.", sh: "चुनिंदा उत्पादों पर बचत। अभी ऑर्डर करें।", b: "View Offers", bh: "ऑफ़र देखें", h: "#shop" },
+    { c: "bs3", t: "Free Delivery +<br>Cash on Delivery", th: "मुफ़्त डिलीवरी + कैश ऑन डिलीवरी", s: "Order now and pay when it is delivered.", sh: "ऑर्डर करें और डिलीवरी पर भुगतान करें।", b: "Order Now", bh: "अभी ऑर्डर करें", h: "#shop" },
+    { c: "bs4", t: "New Arrivals", th: "नए उत्पाद", s: "New products have just arrived. Be the first to see them.", sh: "नए उत्पाद अभी आए हैं। सबसे पहले आप देखें।", b: "See What's New", bh: "नया देखें", h: "#shop" }
   ];
   function maxOff() {
     var m = 0;
@@ -366,7 +366,7 @@
     var hero = document.querySelector("#app .hero");
     if (!hero || document.querySelector("#app .bslider")) return;
     var html = '<div class="bslider">' + SLIDES.map(function (x, i) {
-      return '<div class="bslide ' + x.c + (i === 0 ? ' on' : '') + '"><div class="wrap"><h1>' + x.t + '</h1><p>' + x.s + '</p><a class="btn" href="' + x.h + '">' + x.b + '</a></div></div>';
+      return '<div class="bslide ' + x.c + (i === 0 ? ' on' : '') + '"><div class="wrap"><h1>' + x.t + '<span class="hi">' + x.th + '</span></h1><p>' + x.s + '<span class="hi">' + x.sh + '</span></p><a class="btn" href="' + x.h + '">' + x.b + '<span class="hi">' + x.bh + '</span></a></div></div>';
     }).join("") +
       '<button type="button" class="bnav bprev" aria-label="Pichla">&lsaquo;</button><button type="button" class="bnav bnext" aria-label="Agla">&rsaquo;</button>' +
       '<div class="bdots">' + SLIDES.map(function (x, i) { return '<button type="button" class="bdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'; }).join("") + '</div></div>';
@@ -430,14 +430,14 @@
     window.scrollTo(0, 0);
     a.innerHTML = '<section class="rrform"><div class="wrap"><div class="box">' +
       '<h2>Return / Replacement Request</h2>' +
-      '<p>Product mein koi problem ho to yahan request karein. Request delivery ke <strong>48 ghante ke andar</strong> karein. Hamari team 24 ghante mein aapse contact karegi. Details ke liye <a href="#returns">Return &amp; Replacement Policy</a> dekhein.</p>' +
+      '<p>Report any problem with your product here. Please submit your request within <strong>48 hours</strong> of delivery. Our team will contact you within 24 hours. See our <a href="#returns">Return &amp; Replacement Policy</a>.<span class="hi">उत्पाद में कोई समस्या हो तो यहाँ अनुरोध करें। डिलीवरी के 48 घंटे के अंदर अनुरोध करें। हमारी टीम 24 घंटे में आपसे संपर्क करेगी।</span></p>' +
       '<div id="rrf">' +
       '<label>Order ID *</label><input id="rr_oid" maxlength="30" placeholder="Jaise BH261210-1002" value="' + esc2(pre || "") + '">' +
       '<label>Order ke time diya gaya mobile number *</label><input id="rr_mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number">' +
       '<label>Aap kya chahte hain? *</label><select id="rr_type"><option value="Replacement">Replacement (product badalna)</option><option value="Return">Return (refund ke liye)</option></select>' +
       '<label>Reason *</label><select id="rr_reason">' + RR_REASONS.map(function (r) { return '<option>' + esc2(r) + '</option>'; }).join("") + '</select>' +
       '<label>Problem ki details *</label><textarea id="rr_det" rows="4" maxlength="500" placeholder="Kya problem hai, kaunsa hissa kharab hai ya kya galat aaya, yahan likhein"></textarea>' +
-      '<div class="pbox">Photos ya unboxing video request submit karne ke baad <strong>WhatsApp par</strong> bhejein (Request ID ke saath). Isse approval jaldi milta hai.</div>' +
+      '<div class="pbox">After submitting, please send photos or an unboxing video on <strong>WhatsApp</strong> along with your Request ID. This speeds up approval.<span class="hi">सबमिट करने के बाद फ़ोटो या अनबॉक्सिंग वीडियो अनुरोध आईडी के साथ व्हाट्सऐप पर भेजें। इससे मंज़ूरी जल्दी मिलती है।</span></div>' +
       '<div id="rr_err"></div><button type="button" class="btn dark" id="rr_go">Submit Request</button>' +
       '</div></div></div></section>';
     var go = document.getElementById("rr_go");
