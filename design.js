@@ -205,6 +205,24 @@
     body{padding-bottom:66px}
     .wa{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
   }
+  /* ===== Header top links, Clothing dropdown, neat category tiles ===== */
+  header nav a[href="#about"],header nav a[href="#contact"]{display:block}
+  header nav a{padding:8px 11px}
+  .hsearch{max-width:560px}
+  .dd{position:relative;flex:0 0 auto}
+  .catbar .ddtop{display:block;padding:10px 13px;font-size:.88rem;font-weight:600;color:#3a3a4a;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+  .dd:hover .ddtop,.dd:focus-within .ddtop{color:var(--brand)}
+  .catbar .ddtop.on{color:var(--brand);border-bottom-color:var(--brand)}
+  .ddmenu{display:none;position:absolute;top:100%;left:0;z-index:30;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(31,31,43,.16);padding:6px}
+  .dd:hover .ddmenu,.dd:focus-within .ddmenu{display:block}
+  .catbar .ddmenu a{display:block;padding:10px 14px;border-bottom:0;border-radius:8px;color:#3a3a4a}
+  .catbar .ddmenu a:hover{background:#fdeaf1;color:var(--brand)}
+  .catbar a.mob{display:none}
+  @media(max-width:760px){.dd{display:none}.catbar a.mob{display:block}}
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cat{display:flex;align-items:center;justify-content:center;min-height:68px;border-radius:14px;padding:14px 12px;font-size:1rem;font-weight:700;background:#fff;border:1px solid #f3c5d5;box-shadow:0 2px 8px rgba(214,36,92,.06);transition:all .2s}
+  .cat:hover{background:linear-gradient(135deg,#e8336d,#c2185b);color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 22px rgba(214,36,92,.25)}
+  @media(max-width:760px){.cats{grid-template-columns:repeat(2,1fr)!important}.cat{min-height:56px;font-size:.92rem}}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -730,9 +748,17 @@
       window.__pendingQ = document.getElementById("hq").value.trim();
       if (location.hash === "#shop") applyPendingSearch(); else location.hash = "shop";
     });
-    hd.insertAdjacentHTML("beforeend", '<div class="catbar"><div class="wrap"><a href="#home">Home</a>' +
-      CATS.map(function (c) { return '<a href="#cat/' + encodeURIComponent(c) + '">' + esc2(c) + '</a>'; }).join("") +
-      '<a href="#shop">All Products</a><a href="#about">About Us</a><a href="#contact">Contact Us</a></div></div>');
+    var clothing = CATS.filter(function (c) { return / Clothing$/.test(c); });
+    var others = CATS.filter(function (c) { return !/ Clothing$/.test(c) && c !== "Home & Kitchen"; });
+    function lnk(c, cls, label) { return '<a ' + (cls ? 'class="' + cls + '" ' : '') + 'href="#cat/' + encodeURIComponent(c) + '">' + esc2(label || c) + '</a>'; }
+    var bar = '<div class="catbar"><div class="wrap"><a href="#home">Home</a>';
+    if (clothing.length) {
+      bar += '<div class="dd"><span class="ddtop" tabindex="0">Clothing &#9662;</span><div class="ddmenu">' +
+        clothing.map(function (c) { return lnk(c); }).join("") + '</div></div>' +
+        clothing.map(function (c) { return lnk(c, "mob", c.replace(/ Clothing$/, "")); }).join("");
+    }
+    bar += others.map(function (c) { return lnk(c); }).join("") + '<a href="#shop">All Products</a></div></div>';
+    hd.insertAdjacentHTML("beforeend", bar);
   }
   function applyPendingSearch() {
     if (window.__pendingQ === undefined) return;
@@ -743,9 +769,16 @@
     q.dispatchEvent(new Event("input", { bubbles: true }));
   }
   function markCatbar() {
+    var h = location.hash || "#home";
     document.querySelectorAll(".catbar a").forEach(function (a) {
-      a.classList.toggle("on", a.getAttribute("href") === (location.hash || "#home"));
+      a.classList.toggle("on", a.getAttribute("href") === h);
     });
+    var dt = document.querySelector(".catbar .ddtop");
+    if (dt) {
+      var dh = h;
+      try { dh = decodeURIComponent(h); } catch (e) {}
+      dt.classList.toggle("on", /^#cat\/.* Clothing$/.test(dh));
+    }
   }
   var CAT_ICONS = { "Men's Clothing": "\uD83D\uDC54", "Women's Clothing": "\uD83D\uDC57", "Kids' Clothing": "\uD83E\uDDF8", "Footwear & Accessories": "\uD83D\uDC5F", "Electronics & Gadgets": "\uD83C\uDFA7", "Beauty & Personal Care": "\uD83D\uDC84", "Home & Kitchen": "\uD83C\uDFE0", "Grocery & Daily Needs": "\uD83D\uDED2", "Jewellery": "\uD83D\uDC8D" };
   function addCatIcons() {
@@ -766,6 +799,12 @@
   function addHomePolish() {
     if (!document.querySelector("#app .cats")) return;
     document.querySelectorAll("#app > section h2").forEach(function (h) { h.classList.add("ctr"); });
+    var cats = document.querySelector("#app .cats");
+    if (cats && !cats.dataset.cols) {
+      var n = cats.children.length;
+      cats.dataset.cols = "1";
+      cats.style.gridTemplateColumns = "repeat(" + (n % 4 === 0 ? 4 : (n % 3 === 0 ? 3 : (n % 5 === 0 ? 5 : 4))) + ",1fr)";
+    }
   }
   function addViewAll() {
     ["featured", "latest"].forEach(function (id) {
