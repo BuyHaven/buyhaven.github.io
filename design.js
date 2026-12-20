@@ -166,6 +166,45 @@
   footer{background:#3d0b22;color:#f3c9d8}
   .tools #q{display:none}
   .tools select{flex:1;min-width:180px}
+  /* ===== Category tiles: sirf text (icon nahi) + trust strip bottom mein ===== */
+  .cic{display:none}
+  .cats{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .cat{text-align:left;padding:14px 16px;font-size:.92rem;font-weight:600;border-left:4px solid var(--brand);border-radius:10px}
+  .cat:hover{border-color:var(--brand)}
+  .trust{border-top:1px solid var(--line);border-bottom:0;margin-top:30px}
+  footer{margin-top:0}
+  /* ===== Mamaearth-style layout (rang wahi strawberry) ===== */
+  header nav a[href="#home"],header nav a[href="#shop"],header nav a[href="#about"],header nav a[href="#contact"]{display:none}
+  .hsearch{max-width:720px}
+  .catbar .wrap{justify-content:center}
+  .ctr{text-align:center}
+  .ctr::before{display:none}
+  .ctr::after{content:"";display:block;width:56px;height:3px;background:var(--brand);margin:8px auto 0;border-radius:3px}
+  .cats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .cat{flex:0 0 auto;background:#fff;border:1px solid #f3c5d5;border-left:1px solid #f3c5d5;border-radius:999px;padding:10px 20px;font-size:.9rem;font-weight:600;text-align:center;color:var(--ink)}
+  .cat:hover{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:none}
+  #featured .grid,#latest .grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:16px;padding:4px 2px 12px;scrollbar-width:thin}
+  #featured .prod,#latest .prod{flex:0 0 clamp(200px,22vw,250px);scroll-snap-align:start}
+  .vall{text-align:center;margin-top:14px}
+  .vall .btn{display:inline-block;width:auto;padding:12px 34px;border-radius:999px}
+  .prod{border:0;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(31,31,43,.08)}
+  .prod:hover{box-shadow:0 14px 30px rgba(31,31,43,.16)}
+  .prod img,.prod .noimg{background:#f8f1f5;border-bottom:0;padding:12px}
+  .prod .ct{color:var(--brand);font-weight:700}
+  .prod .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem}
+  .prod .btn{border-radius:10px;padding:11px;font-weight:700}
+  .fcols{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px}
+  @media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}}
+  .fh{font-weight:800;color:#fff;font-size:.9rem;margin-bottom:10px;text-transform:uppercase;letter-spacing:.6px}
+  .ftag{color:#ffd1e0;margin:0 0 10px}
+  .bottomnav{display:none}
+  @media(max-width:760px){
+    .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+    .bottomnav a{flex:1;text-align:center;font-size:.72rem;font-weight:700;color:#555}
+    .bottomnav span{display:block;font-size:1.25rem}
+    body{padding-bottom:66px}
+    .wa{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  }
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -197,10 +236,10 @@
     '</div></div>';
 
   function addTrust() {
-    var hero = document.querySelector("#app .hero");
-    if (hero && !document.querySelector("#app .trust")) {
-      hero.insertAdjacentHTML("afterend", trustHtml);
-    }
+    if (document.getElementById("trustbar")) return;
+    var f = document.querySelector("footer");
+    if (!f) return;
+    f.insertAdjacentHTML("beforebegin", trustHtml.replace('<div class="trust">', '<div class="trust" id="trustbar">'));
   }
   // ---- Discount: MRP (J column) > Price ho to kati hui keemat aur % OFF dikhao ----
   function rupee(v) { var n = Number(v); return isNaN(n) ? v : "\u20B9" + n.toLocaleString("en-IN"); }
@@ -691,8 +730,9 @@
       window.__pendingQ = document.getElementById("hq").value.trim();
       if (location.hash === "#shop") applyPendingSearch(); else location.hash = "shop";
     });
-    hd.insertAdjacentHTML("beforeend", '<div class="catbar"><div class="wrap"><a href="#shop">All</a>' +
-      CATS.map(function (c) { return '<a href="#cat/' + encodeURIComponent(c) + '">' + esc2(c) + '</a>'; }).join("") + '</div></div>');
+    hd.insertAdjacentHTML("beforeend", '<div class="catbar"><div class="wrap"><a href="#home">Home</a>' +
+      CATS.map(function (c) { return '<a href="#cat/' + encodeURIComponent(c) + '">' + esc2(c) + '</a>'; }).join("") +
+      '<a href="#shop">All Products</a><a href="#about">About Us</a><a href="#contact">Contact Us</a></div></div>');
   }
   function applyPendingSearch() {
     if (window.__pendingQ === undefined) return;
@@ -704,7 +744,7 @@
   }
   function markCatbar() {
     document.querySelectorAll(".catbar a").forEach(function (a) {
-      a.classList.toggle("on", a.getAttribute("href") === location.hash);
+      a.classList.toggle("on", a.getAttribute("href") === (location.hash || "#home"));
     });
   }
   var CAT_ICONS = { "Men's Clothing": "\uD83D\uDC54", "Women's Clothing": "\uD83D\uDC57", "Kids' Clothing": "\uD83E\uDDF8", "Footwear & Accessories": "\uD83D\uDC5F", "Electronics & Gadgets": "\uD83C\uDFA7", "Beauty & Personal Care": "\uD83D\uDC84", "Home & Kitchen": "\uD83C\uDFE0", "Grocery & Daily Needs": "\uD83D\uDED2", "Jewellery": "\uD83D\uDC8D" };
@@ -722,7 +762,40 @@
     });
   }
 
-  function refresh() { addHeaderExtras(); markCatbar(); addCatIcons(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
+  // ---- Mamaearth-style: home headings, carousel "View all", footer columns, mobile bottom nav ----
+  function addHomePolish() {
+    if (!document.querySelector("#app .cats")) return;
+    document.querySelectorAll("#app > section h2").forEach(function (h) { h.classList.add("ctr"); });
+  }
+  function addViewAll() {
+    ["featured", "latest"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || !el.querySelector(".grid")) return;
+      var host = id === "featured" ? el.querySelector(".wrap") : el;
+      if (host && !host.querySelector(".vall")) host.insertAdjacentHTML("beforeend", '<div class="vall"><a class="btn dark" href="#shop">View all products</a></div>');
+    });
+  }
+  function buildFooter() {
+    var fc = document.querySelector("footer .fcols");
+    if (!fc || fc.dataset.built || typeof CATS === "undefined") return;
+    fc.dataset.built = "1";
+    fc.innerHTML =
+      '<div><div class="fh">BUYHAVEN</div><p class="ftag">One Basket. Endless Choices.</p>' +
+      '<p>Email: <a href="mailto:' + esc2(CONFIG.EMAIL) + '">' + esc2(CONFIG.EMAIL) + '</a><br>Phone / WhatsApp: ' + esc2(CONFIG.PHONE) + '</p></div>' +
+      '<div><div class="fh">Quick Links</div><a href="#about">About Us</a><a href="#track">Track Order</a><a href="#return-request">Return / Replacement Request</a><a href="#contact">Contact Us</a></div>' +
+      '<div><div class="fh">Categories</div>' + CATS.map(function (c) { return '<a href="#cat/' + encodeURIComponent(c) + '">' + esc2(c) + '</a>'; }).join("") + '</div>' +
+      '<div><div class="fh">Information</div><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a><a href="#shipping">Shipping &amp; Delivery Policy</a><a href="#returns">Return &amp; Replacement Policy</a><a href="#refund">Refund Policy</a><a href="#cancellation">Order Cancellation Policy</a></div>';
+  }
+  function addBottomNav() {
+    if (document.getElementById("bnavbar")) return;
+    var d = document.createElement("div");
+    d.id = "bnavbar";
+    d.className = "bottomnav";
+    d.innerHTML = '<a href="#home"><span>&#127968;</span>Home</a><a href="#shop"><span>&#128717;</span>Shop</a><a href="#track"><span>&#128230;</span>Track</a><a href="#return-request"><span>&#8617;</span>Return</a>';
+    document.body.appendChild(d);
+  }
+
+  function refresh() { addHeaderExtras(); buildFooter(); addBottomNav(); markCatbar(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); addViewAll(); addHomePolish(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
