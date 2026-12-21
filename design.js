@@ -1,9 +1,10 @@
 /* BUYHAVEN design upgrade: WhatsApp button, trust strip, product card hover, back-to-top */
 (function () {
   // Resolve banner assets relative to this script file (works on GitHub Pages routes too).
-  var SCRIPT_BASE = (document.currentScript && document.currentScript.src)
-    ? new URL(".", document.currentScript.src).href
-    : new URL(".", window.location.href).href;
+  var BH_SCRIPT = document.currentScript || document.querySelector('script[src*="design.js"]');
+  var SCRIPT_BASE = BH_SCRIPT && BH_SCRIPT.src
+    ? new URL(".", BH_SCRIPT.src).href
+    : new URL("/", window.location.origin).href;
   // ---- Line icons (professional SVG, emoji nahi) ----
   var ICONS = {
     truck: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
@@ -319,7 +320,7 @@
       --ink:#203047;--bg:#fffdf9;--line:#e9e3da;--brand:#173f5f;
       --brand-d:#102f49;--warm:#ff6b5f;--mute:#687386;
     }
-    body{background:var(--bg);color:var(--ink);font-family:inherit}
+    body{background:var(--bg);color:var(--ink)}
     header{
       background:#173f5f;
       box-shadow:0 2px 10px rgba(20,45,90,.16);
@@ -460,7 +461,6 @@
       .bottomnav{box-shadow:0 -3px 12px rgba(0,0,0,.08)}
     }
 
-    body,button,input,select,textarea,nav,.logo,.catbar,.btn{font-family:inherit!important}
     .bslider.imgmode{aspect-ratio:16/5;max-height:600px;background:#f6f0e8}
     .bslider.imgmode .bslide{display:none;position:relative;inset:auto}
     .bslider.imgmode .bslide.on{display:block}
@@ -756,7 +756,7 @@
         var lk = String(x.link || "");
         var ext = /^https?:/i.test(lk);
         return '<div class="bslide bimg' + (i === 0 ? ' on' : '') + '">' + (lk ? '<a href="' + esc2(lk) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' : '') +
-          '<img src="' + esc2(new URL(x.image, SCRIPT_BASE).href) + '" alt="' + esc2(x.alt || "Banner") + '" loading="eager">' + (lk ? '</a>' : '') + '</div>';
+          '<img src="' + esc2(new URL('./' + x.image, SCRIPT_BASE).href) + '" alt="' + esc2(x.alt || "Banner") + '" loading="eager">' + (lk ? '</a>' : '') + '</div>';
       }
       return '<div class="bslide ' + x.c + (i === 0 ? ' on' : '') + '"><div class="wrap"><h1>' + x.t + '<span class="hi">' + x.th + '</span></h1><p>' + x.s + '<span class="hi">' + x.sh + '</span></p><a class="btn" href="' + x.h + '">' + x.b + '<span class="hi">' + x.bh + '</span></a></div></div>';
     }).join("") +
@@ -764,6 +764,12 @@
       '<div class="bdots">' + list.map(function (x, i) { return '<button type="button" class="bdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'; }).join("") + '</div></div>';
     hero.insertAdjacentHTML("beforebegin", html);
     var el = document.querySelector("#app .bslider"), idx = 0, timer = null;
+    el.querySelectorAll(".bslide img").forEach(function(img){
+      img.addEventListener("error", function(){
+        img.closest(".bslide").classList.add("bh-banner-missing");
+        img.style.display = "none";
+      }, { once:true });
+    });
     var slides = el.querySelectorAll(".bslide"), dots = el.querySelectorAll(".bdot");
     function go(n) {
       idx = (n + slides.length) % slides.length;
