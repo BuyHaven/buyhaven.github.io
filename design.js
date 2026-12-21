@@ -308,91 +308,140 @@
   st.textContent = css;
   document.head.appendChild(st);
 
-  // ---- BuyHaven signature marketplace styling (keeps the site's original font) ----
+  // ---- BuyHaven marketplace refresh: Flipkart/Myntra-inspired, original branding ----
   var marketStyle = document.createElement("style");
   marketStyle.textContent = `
     :root{
-      --bh-ink:#202a36;--bh-paper:#fffdf9;--bh-blue:#173f5f;
-      --bh-coral:#ff6b5f;--bh-lime:#d9ef78;--bh-line:#e9e5dc;
+      --ink:#172337;--bg:#f5f7fa;--line:#e5eaf0;--brand:#2874f0;
+      --brand-d:#1558bd;--warm:#ff3f6c;--mute:#687386;
     }
-    /* Keep the original font stack from the existing stylesheet. */
-    body{background:var(--bh-paper);color:var(--bh-ink)}
+    body{background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
     header{
-      background:var(--bh-blue);color:#fff;position:relative;z-index:40;
-      box-shadow:0 5px 18px rgba(23,63,95,.13)
+      background:#2874f0;
+      box-shadow:0 2px 10px rgba(20,45,90,.16);
+      color:#fff;position:relative;z-index:40
     }
-    header .bar{min-height:72px;gap:16px;padding-top:12px;padding-bottom:12px}
-    .logo{color:#fff;font-weight:900;letter-spacing:-.8px}
-    .logo span{color:var(--bh-lime)}
-    header nav{gap:5px}
-    header nav a{color:#fff;font-weight:700;border-radius:999px;padding:9px 13px}
-    header nav a:hover{background:rgba(255,255,255,.13);color:var(--bh-lime)}
+    header .bar{min-height:68px;gap:18px;padding-top:10px;padding-bottom:10px}
+    .logo{color:#fff;font-weight:900;letter-spacing:-.7px}
+    .logo span{color:#ffe36e}
+    header nav{gap:4px}
+    header nav a{color:#fff;font-weight:650;border-radius:5px;padding:9px 10px}
+    header nav a:hover{background:rgba(255,255,255,.16);color:#fff}
     .hsearch{
-      max-width:620px;min-height:44px;border:1px solid rgba(255,255,255,.2);
-      border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)
+      max-width:650px;min-height:42px;border:0;border-radius:7px;
+      box-shadow:0 2px 7px rgba(0,0,0,.12);background:#fff
     }
-    .hsearch input{padding:12px 18px;color:#26364b}
-    .hsearch button{background:var(--bh-lime);color:var(--bh-blue);border-radius:50%;margin:4px}
-    .catbar{background:#fffdf9;border:0;border-bottom:1px solid var(--bh-line);box-shadow:none}
-    .catbar .wrap{justify-content:center;gap:5px}
-    .catbar a,.catbar .ddtop{color:var(--bh-ink);font-weight:750;padding:15px 17px;border:0}
-    .catbar a:hover,.catbar .ddtop:hover{color:var(--bh-coral);background:#fff3ed;border-radius:999px}
-    .catbar a.on,.catbar .ddtop.on{color:var(--bh-coral);border-bottom:3px solid var(--bh-coral)}
-    .ddmenu{border:1px solid var(--bh-line);border-radius:12px;box-shadow:0 12px 30px rgba(32,42,54,.12)}
-    .ann{background:var(--bh-lime);color:var(--bh-blue);font-weight:800;letter-spacing:.3px}
-    .ann .hi{color:var(--bh-coral)}
-    .bslider{border-radius:18px;overflow:hidden;margin-top:18px}
-    .bslide h1{font-weight:900;letter-spacing:-1.2px}
-    .bslide p{line-height:1.6}
-    .bslide .btn{background:var(--bh-lime);color:var(--bh-blue);border-radius:999px;font-weight:850}
-    .bnav{box-shadow:0 3px 12px rgba(0,0,0,.16)}
-    .bdot.on{background:var(--bh-lime)}
-    section{padding:30px 0}
-    section h2{font-weight:850;letter-spacing:-.45px;color:var(--bh-blue)}
-    section h2::before{background:var(--bh-coral);width:34px;height:4px;border-radius:4px}
-    .ctr::after{background:var(--bh-coral)}
-    .cats{gap:14px}
+    .hsearch input{padding:12px 16px;color:#26364b}
+    .hsearch button{background:#fff;color:#2874f0;padding:0 16px}
+    .hsearch button:hover{background:#f0f5ff}
+    .catbar{background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.05);border:0}
+    .catbar .wrap{justify-content:center;gap:2px}
+    .catbar a,.catbar .ddtop{color:#273449;font-weight:700;padding:14px 16px;border:0}
+    .catbar a:hover,.catbar .ddtop:hover{color:#ff3f6c;background:#fff5f7}
+    .catbar a.on,.catbar .ddtop.on{color:#ff3f6c;border-bottom:3px solid #ff3f6c}
+    .ddmenu{border:1px solid #edf0f4;border-radius:8px}
+    .ann{background:#172337;color:#fff;font-size:.82rem;letter-spacing:.25px}
+    .ann .hi{color:#ffe36e}
+    .bslider{border-radius:0;overflow:hidden}
+    .bslide h1{font-weight:850;letter-spacing:-1px}
+    .bslide p{line-height:1.55}
+    .bslide .btn{background:#fff;color:#2874f0;border-radius:5px;font-weight:800}
+    .bnav{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+    .bdot.on{background:#fff}
+    section{padding:26px 0}
+    section h2{font-size:1.35rem;font-weight:800;letter-spacing:-.25px;color:#172337}
+    section h2::before{background:#ff3f6c}
+    .ctr::after{background:#ff3f6c}
+    .cats{gap:12px}
     .cat{
-      background:#fff;border:1px solid var(--bh-line);border-radius:16px;
-      box-shadow:0 3px 12px rgba(32,42,54,.045);font-weight:750
+      background:#fff;border:1px solid #edf0f4;border-radius:7px;
+      box-shadow:0 1px 4px rgba(20,35,55,.05);font-weight:700
     }
-    .cat:hover{background:#fff5ef;color:var(--bh-coral);border-color:#ffd4c8;transform:translateY(-4px);box-shadow:0 12px 22px rgba(32,42,54,.09)}
-    #deals .grid,#featured .grid,#latest .grid{gap:16px;padding:7px 2px 16px}
+    .cat:hover{background:#fff0f4;color:#e83260;border-color:#ffd2de;transform:translateY(-2px);box-shadow:0 5px 14px rgba(30,40,60,.08)}
+    #deals .grid,#featured .grid,#latest .grid{
+      gap:14px;padding:5px 2px 14px
+    }
     .prod{
-      background:#fff;border:1px solid var(--bh-line);border-radius:15px;
-      box-shadow:0 3px 13px rgba(32,42,54,.055);overflow:hidden
+      background:#fff;border:1px solid #edf0f4;border-radius:8px;
+      box-shadow:0 1px 5px rgba(25,40,60,.06);overflow:hidden
     }
-    .prod:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(32,42,54,.13)}
-    .prod img,.prod .noimg{background:#faf8f3;border:0;padding:13px;object-fit:contain}
-    .prod .in{padding:13px 14px 15px}
-    .prod .ct{color:var(--bh-coral);font-size:.72rem;font-weight:850;letter-spacing:.7px}
-    .prod .nm{color:var(--bh-ink);font-weight:700;line-height:1.45}
-    .price{color:var(--bh-blue);font-weight:900}
+    .prod:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(25,40,60,.13)}
+    .prod img,.prod .noimg{
+      background:#f8f9fb;border:0;padding:12px;object-fit:contain
+    }
+    .prod .in{padding:12px 13px 14px}
+    .prod .ct{color:#ff3f6c;font-size:.72rem;font-weight:800;letter-spacing:.55px}
+    .prod .nm{color:#172337;font-size:.94rem;font-weight:650;line-height:1.4}
+    .price{color:#172337;font-size:1.08rem;font-weight:850}
     .mrp{font-size:.82rem}
-    .off{color:#39744a;font-weight:850;font-size:.8rem}
-    .dbadge{background:var(--bh-coral);border-radius:999px}
-    .prod .btn,.btn{background:var(--bh-blue);color:#fff;border:0;border-radius:999px;font-weight:800}
-    .prod .btn:hover,.btn:hover{background:var(--bh-coral);transform:translateY(-1px)}
-    .btn.share{background:#fff;color:#39744a;border:1px solid #8dbb99}
-    .vall .btn{border-radius:999px}
-    .trust{background:#fff;border-top:1px solid var(--bh-line)}
-    .titem .ic{background:#f0f4d9;color:var(--bh-blue);border-radius:12px}
-    .titem b{color:var(--bh-blue)}
-    footer{background:#17364d;color:#d6e0e6}
+    .off{color:#16834a;font-weight:800;font-size:.8rem}
+    .dbadge{background:#ff3f6c;border-radius:3px}
+    .prod .btn,.btn{
+      background:#2874f0;color:#fff;border:0;border-radius:5px;
+      font-weight:750;transition:background .18s,transform .18s
+    }
+    .prod .btn:hover,.btn:hover{background:#1558bd;transform:translateY(-1px)}
+    .btn.share{background:#fff;color:#16834a;border:1px solid #16834a}
+    .vall .btn{border-radius:5px}
+    .trust{background:#fff;border-top:1px solid #e9edf2}
+    .titem .ic{background:#eef4ff;color:#2874f0}
+    .titem b{color:#172337}
+    footer{background:#172337;color:#c5cedb}
     footer a{color:#fff}
-    .fh{color:var(--bh-lime)}
-    .wa{background:#20bd70}
-    .pdetail .pbox,.trkbox{border-color:var(--bh-line);border-radius:14px}
-    .pmain{border-radius:16px}
-    input:focus,select:focus,textarea:focus{outline:2px solid #a8c5d5;border-color:var(--bh-blue)}
+    .fh{color:#fff}
+    .wa{background:#20bd5a}
+    .pdetail .pbox,.trkbox{border-color:#e5eaf0;border-radius:8px}
+    .pmain{border-radius:8px}
+    input:focus,select:focus,textarea:focus{outline:2px solid #8db5ff;border-color:#2874f0}
+    .themebtn{border-color:rgba(255,255,255,.65)}
+    html[data-theme="dark"] header{background:#142b4f}
+    html[data-theme="dark"] .catbar a:hover{background:#1d3342;color:#ff7895}
+
+    /* Compact navigation, clear theme contrast, green purchase actions */
+    header nav a,.catbar a,.catbar .ddtop{font-size:12.5px;padding:8px 9px}
+    .logo{font-size:21px}
+    header .bar{gap:12px}
+    .hacts a,.hacts button{font-size:12px}
+    .prod .btn:not(.share),.pdetail .btn:not(.share),a.btn[href^="#order/"]{
+      background:#159447!important;color:#fff!important;border-color:#159447!important
+    }
+    .prod .btn:not(.share):hover,.pdetail .btn:not(.share):hover,a.btn[href^="#order/"]:hover{
+      background:#08763a!important
+    }
+    .vall .btn{background:#173f5f;color:#fff;border:1px solid #173f5f}
+    .vall .btn:hover{background:#ff6b5f;color:#fff}
+    .bslider.imgmode{position:relative;background:#f5f0e8}
+    .bslider.imgmode .bslide{display:none;position:relative;inset:auto}
+    .bslider.imgmode .bslide.on{display:block}
+    .bslider.imgmode .bslide img{display:block;width:100%;height:clamp(190px,31vw,410px);object-fit:cover}
+    .bslider.imgmode .bnav{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#173f5f;font-size:30px;box-shadow:0 3px 14px rgba(0,0,0,.18);cursor:pointer}
+    .bslider.imgmode .bprev{left:16px}.bslider.imgmode .bnext{right:16px}
+    .bslider.imgmode .bdots{bottom:12px}
+    .bslider.imgmode .bdot{background:rgba(255,255,255,.55)}
+    .bslider.imgmode .bdot.on{background:#159447}
+    .ann{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:8px 12px;font-size:12px}
+    .ann .hi{color:#d9ef78}
+    footer{padding:20px 0 12px}
+    footer .fcols{gap:18px}
+    footer .fh{font-size:14px;margin-bottom:8px}
+    footer .ftag,footer p,footer a{font-size:11.5px;line-height:1.55}
+    footer .fcols>div{min-width:0}
+    footer .fcols a{margin:3px 0}
+    footer .copy,footer .copyright{font-size:10.5px}
+    html[data-theme="dark"] .catbar{background:#172733;border-color:#263b49}
+    html[data-theme="dark"] .catbar a,html[data-theme="dark"] .catbar .ddtop{color:#e6eef3}
+    html[data-theme="dark"] .catbar a.on,html[data-theme="dark"] .catbar .ddtop.on{color:#d9ef78;border-color:#d9ef78}
+    html[data-theme="dark"] section h2,html[data-theme="dark"] .prod .nm,html[data-theme="dark"] .price{color:#e6eef3}
+    html[data-theme="dark"] .prod,html[data-theme="dark"] .cat,html[data-theme="dark"] .trust{background:#172733;border-color:#29404f}
+    html[data-theme="dark"] .prod img{background:#10212c}
     @media(max-width:760px){
       header .bar{gap:10px}
       .hsearch{order:3;flex:1 1 100%}
       .catbar .wrap{justify-content:flex-start}
-      .catbar a,.catbar .ddtop{padding:12px 14px}
+      .catbar a,.catbar .ddtop{padding:12px 13px}
       #deals .prod,#featured .prod,#latest .prod{flex-basis:190px}
-      section{padding:22px 0}
-      .bslider{border-radius:0;margin-top:8px}
+      section{padding:20px 0}
+      .bslider.imgmode{border-radius:0}
       .bottomnav{box-shadow:0 -3px 12px rgba(0,0,0,.08)}
     }
   `;
@@ -662,7 +711,14 @@
     document.querySelectorAll("#app .bmax").forEach(function (e) { e.textContent = m; });
     document.querySelectorAll("#app .bmaxw").forEach(function (e) { e.style.display = m > 0 ? "" : "none"; });
   }
-  var BANNERS = null;
+  var BANNERS = [
+    { image: "assets/jewellery-collection.webp", alt: "BuyHaven jewellery collection", link: "#shop" },
+    { image: "assets/beauty-sale.webp", alt: "Beauty sale offers", link: "#shop" },
+    { image: "assets/skincare-deal.webp", alt: "Skincare deals", link: "#shop" },
+    { image: "assets/summer-hydration.webp", alt: "Summer hydration collection", link: "#shop" },
+    { image: "assets/fashion-elegance.webp", alt: "Women's fashion collection", link: "#shop" },
+    { image: "assets/origani-skincare-sale.webp", alt: "Skincare sale", link: "#shop" }
+  ];
   function addBanner() {
     var hero = document.querySelector("#app .hero");
     if (!hero || document.querySelector("#app .bslider")) return;
@@ -997,6 +1053,18 @@
     document.body.appendChild(d);
   }
 
+
+  var bhExtraStyle = document.createElement("style");
+  bhExtraStyle.textContent = `
+    .bh-carousel-arrows{display:flex;gap:7px;justify-content:flex-end;margin:-8px 2px 8px}
+    .bh-carousel-arrows button{width:34px;height:34px;border:1px solid #d8e1e9;border-radius:50%;background:#fff;color:#173f5f;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 2px 7px rgba(20,40,60,.08)}
+    .bh-carousel-arrows button:hover{background:#159447;color:#fff;border-color:#159447}
+    html[data-theme="dark"] .bh-carousel-arrows button{background:#172733;color:#e6eef3;border-color:#38505f}
+    html[data-theme="dark"] .bh-carousel-arrows button:hover{background:#159447;color:#fff}
+    @media(max-width:760px){header nav a,.catbar a,.catbar .ddtop{font-size:11px;padding:7px 7px}.bh-carousel-arrows{margin-top:-5px}.bslider.imgmode .bnav{width:34px;height:34px;font-size:24px}.bslider.imgmode .bprev{left:8px}.bslider.imgmode .bnext{right:8px}footer{padding-bottom:70px}}
+  `;
+  document.head.appendChild(bhExtraStyle);
+
   // ---- Dark / Light theme toggle ----
   var DEFAULT_THEME = "light"; // "dark" likhoge to site pehle se dark khulegi
   function applyTheme(t) {
@@ -1041,7 +1109,32 @@
     anchor.insertAdjacentHTML("beforebegin", '<section id="deals"><div class="wrap"><h2>Top Deals</h2><div class="grid">' + list.map(card).join("") + '</div></div></section>');
   }
 
-  function refresh() { addHeaderExtras(); addThemeBtn(); buildFooter(); addBottomNav(); markCatbar(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); removeCats(); updateMax(); addTrust(); addFeatured(); addDeals(); addViewAll(); addHomePolish(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
+
+  // ---- Promo strip and accessible product carousel arrows ----
+  function addPromoStrip() {
+    var ann = document.querySelector("#app .ann");
+    if (!ann || ann.dataset.bhPromo) return;
+    ann.dataset.bhPromo = "1";
+    ann.innerHTML = '<span>✦ Fresh Finds, Better Prices</span><span class="hi">Limited-time offers across categories</span><span>Secure Checkout · Easy Returns</span>';
+  }
+  function addProductCarouselControls() {
+    ["deals", "featured", "latest"].forEach(function (id) {
+      var sec = document.getElementById(id), grid = sec && sec.querySelector(".grid");
+      if (!grid || sec.querySelector(".bh-carousel-arrows")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "bh-carousel-arrows";
+      wrap.innerHTML = '<button type="button" class="bh-scroll-prev" aria-label="Scroll products left">‹</button><button type="button" class="bh-scroll-next" aria-label="Scroll products right">›</button>';
+      var heading = sec.querySelector("h2");
+      if (heading) heading.insertAdjacentElement("afterend", wrap);
+      function move(dir) { grid.scrollBy({left: dir * Math.max(240, grid.clientWidth * .78), behavior:"smooth"}); }
+      var prev = wrap.querySelector(".bh-scroll-prev"), next = wrap.querySelector(".bh-scroll-next");
+      prev.addEventListener("click", function(){move(-1);});
+      next.addEventListener("click", function(){move(1);});
+      prev.addEventListener("mouseenter", function(){move(-1);});
+      next.addEventListener("mouseenter", function(){move(1);});
+    });
+  }
+  function refresh() { addPromoStrip(); addHeaderExtras(); addThemeBtn(); buildFooter(); addBottomNav(); markCatbar(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); removeCats(); updateMax(); addTrust(); addFeatured(); addDeals(); addViewAll(); addHomePolish(); addProductCarouselControls(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
