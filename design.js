@@ -9,6 +9,8 @@
     search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
     home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
     bag: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
     box: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>'
   };
   function ico(p) {
@@ -273,6 +275,32 @@
   .titem small{display:block;font-size:.78rem;color:var(--mute);font-weight:500}
   @keyframes tmove{to{transform:translateX(-50%)}}
   @media(prefers-reduced-motion:reduce){.ttrack{animation:none;width:auto;flex-wrap:wrap}.tset:last-child{display:none}}
+  /* ===== Home: category section hata diya, Top Deals, dark mode ===== */
+  #app > section:has(.cats){display:none}
+  #deals .grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:16px;padding:4px 2px 12px;scrollbar-width:thin}
+  #deals .prod{flex:0 0 clamp(200px,22vw,250px);scroll-snap-align:start}
+  .themebtn{order:4;background:transparent;border:1.5px solid rgba(255,255,255,.7);color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .themebtn:hover{background:rgba(255,255,255,.18)}
+  .hacts{order:5}
+  html[data-theme="dark"]{--ink:#e6eef3;--bg:#0e1a22;--line:#223644;--mute:#93a7b5;--brand:#38b6ee;--brand-d:#7fd0f5;color-scheme:dark}
+  html[data-theme="dark"] body{background:#0e1a22;color:#e6eef3}
+  html[data-theme="dark"] .prod,html[data-theme="dark"] .box,html[data-theme="dark"] .crow,html[data-theme="dark"] .csum,html[data-theme="dark"] .acctnav,
+  html[data-theme="dark"] .ordcard,html[data-theme="dark"] .addr,html[data-theme="dark"] .trkbox,html[data-theme="dark"] .pbox,html[data-theme="dark"] .catbar,
+  html[data-theme="dark"] .trust,html[data-theme="dark"] .hmenu,html[data-theme="dark"] .ddmenu,html[data-theme="dark"] .cqty button,html[data-theme="dark"] .pthumb,
+  html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#15252f;color:#e6eef3;border-color:#223644}
+  html[data-theme="dark"] .hsearch{background:#15252f}
+  html[data-theme="dark"] .hsearch input{background:transparent;color:#e6eef3}
+  html[data-theme="dark"] ::placeholder{color:#7f95a4}
+  html[data-theme="dark"] .catbar a,html[data-theme="dark"] .ddtop,html[data-theme="dark"] .ddmenu a,html[data-theme="dark"] .hmenu a,html[data-theme="dark"] .acctnav a{color:#c9dbe6}
+  html[data-theme="dark"] .catbar a.on,html[data-theme="dark"] .catbar .ddtop.on{color:#38b6ee}
+  html[data-theme="dark"] .prod .nm,html[data-theme="dark"] .price,html[data-theme="dark"] .titem b,html[data-theme="dark"] .cname{color:#e6eef3}
+  html[data-theme="dark"] .titem .ic{background:#1d3342;color:#38b6ee}
+  html[data-theme="dark"] .acctnav a.on,html[data-theme="dark"] .acctnav a:hover,html[data-theme="dark"] .ddmenu a:hover,html[data-theme="dark"] .hmenu a:hover{background:#1d3342;color:#38b6ee}
+  html[data-theme="dark"] .cartbtn{background:#15252f!important;color:#38b6ee!important}
+  html[data-theme="dark"] .bottomnav{background:#15252f;border-top-color:#223644}
+  html[data-theme="dark"] .bottomnav a{color:#c9dbe6}
+  html[data-theme="dark"] .btn.share{background:#15252f;color:#4ade80}
+  html[data-theme="dark"] .tl .dot{background:#15252f}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -842,7 +870,7 @@
 
   // ---- Mamaearth-style: home headings, carousel "View all", footer columns, mobile bottom nav ----
   function addHomePolish() {
-    if (!document.querySelector("#app .cats")) return;
+    if (!document.querySelector("#app .bslider, #app #latest")) return;
     document.querySelectorAll("#app > section h2").forEach(function (h) { h.classList.add("ctr"); });
     var cats = document.querySelector("#app .cats");
     if (cats && !cats.dataset.cols) {
@@ -852,10 +880,10 @@
     }
   }
   function addViewAll() {
-    ["featured", "latest"].forEach(function (id) {
+    ["deals", "featured", "latest"].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el || !el.querySelector(".grid")) return;
-      var host = id === "featured" ? el.querySelector(".wrap") : el;
+      var host = id === "latest" ? el : el.querySelector(".wrap");
       if (host && !host.querySelector(".vall")) host.insertAdjacentHTML("beforeend", '<div class="vall"><a class="btn dark" href="#shop">View all products</a></div>');
     });
   }
@@ -879,7 +907,51 @@
     document.body.appendChild(d);
   }
 
-  function refresh() { addHeaderExtras(); buildFooter(); addBottomNav(); markCatbar(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); updateMax(); addTrust(); addFeatured(); addViewAll(); addHomePolish(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
+  // ---- Dark / Light theme toggle ----
+  var DEFAULT_THEME = "light"; // "dark" likhoge to site pehle se dark khulegi
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("bh_theme", t); } catch (e) {}
+    var b = document.getElementById("themebtn");
+    if (b) b.innerHTML = ico(t === "dark" ? ICONS.sun : ICONS.moon);
+  }
+  (function () {
+    var t = DEFAULT_THEME;
+    try { t = localStorage.getItem("bh_theme") || DEFAULT_THEME; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+  function addThemeBtn() {
+    var bar = document.querySelector("header .bar");
+    if (!bar || document.getElementById("themebtn")) return;
+    bar.insertAdjacentHTML("beforeend", '<button type="button" id="themebtn" class="themebtn" aria-label="Switch light / dark mode" title="Light / Dark"></button>');
+    var b = document.getElementById("themebtn");
+    b.onclick = function () { applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
+    b.innerHTML = ico(document.documentElement.getAttribute("data-theme") === "dark" ? ICONS.sun : ICONS.moon);
+  }
+
+  // ---- Home: "Shop by category" hatao, "Top Deals" jodo ----
+  function removeCats() {
+    var c = document.querySelector("#app .cats");
+    var sec = c && c.closest("section");
+    if (sec) sec.remove();
+  }
+  function addDeals() {
+    if (typeof products === "undefined" || typeof card !== "function") return;
+    var latest = document.getElementById("latest");
+    if (!latest || document.getElementById("deals")) return;
+    var list = products.filter(function (p) {
+      var s = Number(p.Price), m = Number(p.MRP), av = String(p.Availability || "").toLowerCase();
+      return m > s && s > 0 && av.indexOf("out") < 0;
+    }).sort(function (a, b) {
+      return (Number(b.MRP) - Number(b.Price)) / Number(b.MRP) - (Number(a.MRP) - Number(a.Price)) / Number(a.MRP);
+    }).slice(0, 8);
+    if (!list.length) return;
+    var anchor = document.getElementById("featured") || latest.closest("section");
+    if (!anchor) return;
+    anchor.insertAdjacentHTML("beforebegin", '<section id="deals"><div class="wrap"><h2>Top Deals</h2><div class="grid">' + list.map(card).join("") + '</div></div></section>');
+  }
+
+  function refresh() { addHeaderExtras(); addThemeBtn(); buildFooter(); addBottomNav(); markCatbar(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); removeCats(); updateMax(); addTrust(); addFeatured(); addDeals(); addViewAll(); addHomePolish(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
   var app = document.getElementById("app");
   if (app && window.MutationObserver) {
     new MutationObserver(refresh).observe(app, { childList: true });
