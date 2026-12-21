@@ -1,5 +1,9 @@
 /* BUYHAVEN design upgrade: WhatsApp button, trust strip, product card hover, back-to-top */
 (function () {
+  // Resolve banner assets relative to this script file (works on GitHub Pages routes too).
+  var SCRIPT_BASE = (document.currentScript && document.currentScript.src)
+    ? new URL(".", document.currentScript.src).href
+    : new URL(".", window.location.href).href;
   // ---- Line icons (professional SVG, emoji nahi) ----
   var ICONS = {
     truck: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
@@ -315,7 +319,7 @@
       --ink:#172337;--bg:#f5f7fa;--line:#e5eaf0;--brand:#2874f0;
       --brand-d:#1558bd;--warm:#ff3f6c;--mute:#687386;
     }
-    body{background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+    body{background:var(--bg);color:var(--ink);font-family:inherit}
     header{
       background:#2874f0;
       box-shadow:0 2px 10px rgba(20,45,90,.16);
@@ -402,11 +406,22 @@
     .logo{font-size:21px}
     header .bar{gap:12px}
     .hacts a,.hacts button{font-size:12px}
-    .prod .btn:not(.share),.pdetail .btn:not(.share),a.btn[href^="#order/"]{
+    /* Separate action colours: Buy/Order = green, Add to Cart = blue */
+    .prod a.btn[href^="#order/"],.pdetail a.btn[href^="#order/"],
+    .prod a.btn.buy-now,.pdetail a.btn.buy-now{
       background:#159447!important;color:#fff!important;border-color:#159447!important
     }
-    .prod .btn:not(.share):hover,.pdetail .btn:not(.share):hover,a.btn[href^="#order/"]:hover{
-      background:#08763a!important
+    .prod a.btn[href^="#order/"]:hover,.pdetail a.btn[href^="#order/"]:hover,
+    .prod a.btn.buy-now:hover,.pdetail a.btn.buy-now:hover{background:#08763a!important}
+    .prod a.btn.add-cart,.prod button.add-cart,.pdetail a.btn.add-cart,.pdetail button.add-cart{
+      background:#2874c7!important;color:#fff!important;border-color:#2874c7!important
+    }
+    .prod a.btn.add-cart:hover,.prod button.add-cart:hover,.pdetail a.btn.add-cart:hover,.pdetail button.add-cart:hover{
+      background:#1558a8!important
+    }
+    .prod .btn:not(.share):not([href^="#order/"]):not(.buy-now):not(.add-cart),
+    .pdetail .btn:not(.share):not([href^="#order/"]):not(.buy-now):not(.add-cart){
+      background:#2874c7;color:#fff;border-color:#2874c7
     }
     .vall .btn{background:#173f5f;color:#fff;border:1px solid #173f5f}
     .vall .btn:hover{background:#ff6b5f;color:#fff}
@@ -712,12 +727,10 @@
     document.querySelectorAll("#app .bmaxw").forEach(function (e) { e.style.display = m > 0 ? "" : "none"; });
   }
   var BANNERS = [
-    { image: "assets/jewellery-collection.webp", alt: "BuyHaven jewellery collection", link: "#shop" },
-    { image: "assets/beauty-sale.webp", alt: "Beauty sale offers", link: "#shop" },
-    { image: "assets/skincare-deal.webp", alt: "Skincare deals", link: "#shop" },
-    { image: "assets/summer-hydration.webp", alt: "Summer hydration collection", link: "#shop" },
-    { image: "assets/fashion-elegance.webp", alt: "Women's fashion collection", link: "#shop" },
-    { image: "assets/origani-skincare-sale.webp", alt: "Skincare sale", link: "#shop" }
+    { image: "jewellery-collection.webp", alt: "BuyHaven jewellery collection", link: "#shop" },
+    { image: "beauty-sale.webp", alt: "Beauty sale offers", link: "#shop" },
+    { image: "fashion-elegance.webp", alt: "Women's fashion collection", link: "#shop" },
+    { image: "origani-skincare-sale.webp", alt: "Skincare sale", link: "#shop" }
   ];
   function addBanner() {
     var hero = document.querySelector("#app .hero");
@@ -729,7 +742,7 @@
         var lk = String(x.link || "");
         var ext = /^https?:/i.test(lk);
         return '<div class="bslide bimg' + (i === 0 ? ' on' : '') + '">' + (lk ? '<a href="' + esc2(lk) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' : '') +
-          '<img src="' + esc2(x.image) + '" alt="' + esc2(x.alt || "Banner") + '">' + (lk ? '</a>' : '') + '</div>';
+          '<img src="' + esc2(new URL(x.image, SCRIPT_BASE).href) + '" alt="' + esc2(x.alt || "Banner") + '" loading="eager">' + (lk ? '</a>' : '') + '</div>';
       }
       return '<div class="bslide ' + x.c + (i === 0 ? ' on' : '') + '"><div class="wrap"><h1>' + x.t + '<span class="hi">' + x.th + '</span></h1><p>' + x.s + '<span class="hi">' + x.sh + '</span></p><a class="btn" href="' + x.h + '">' + x.b + '<span class="hi">' + x.bh + '</span></a></div></div>';
     }).join("") +
