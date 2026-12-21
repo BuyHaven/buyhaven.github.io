@@ -39,7 +39,7 @@
     ["Product nahi mila", "उत्पाद नहीं मिला", "Product not found"],
     ["Ye product ab available nahi hai.", "यह उत्पाद अब उपलब्ध नहीं है।", "This product is no longer available."],
     // Trust strip
-    ["Free Delivery", "मुफ़्त डिलीवरी"], ["Standard delivery free", "स्टैंडर्ड डिलीवरी मुफ़्त"], ["Cash on Delivery", "कैश ऑन डिलीवरी"],
+    ["Free Delivery", "मुफ़्त डिलीवरी"], ["Pay when delivered", "डिलीवरी पर भुगतान"], ["Request within 48 hours", "48 घंटे में अनुरोध"], ["Via Email and WhatsApp", "ईमेल और व्हाट्सऐप पर"], ["Standard delivery free", "स्टैंडर्ड डिलीवरी मुफ़्त"], ["Cash on Delivery", "कैश ऑन डिलीवरी"],
     ["Delivery par payment", "डिलीवरी पर भुगतान", "Pay when delivered"], ["Easy Replacement", "आसान रिप्लेसमेंट"],
     ["48 ghante mein request", "48 घंटे में अनुरोध", "Request within 48 hours"], ["WhatsApp Support", "व्हाट्सऐप सहायता"],
     ["Email aur WhatsApp par", "ईमेल और व्हाट्सऐप पर", "Via Email and WhatsApp"],
