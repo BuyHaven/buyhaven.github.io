@@ -223,6 +223,12 @@
   .cat{display:flex;align-items:center;justify-content:center;min-height:68px;border-radius:14px;padding:14px 12px;font-size:1rem;font-weight:700;background:#fff;border:1px solid #f3c5d5;box-shadow:0 2px 8px rgba(214,36,92,.06);transition:all .2s}
   .cat:hover{background:linear-gradient(135deg,#e8336d,#c2185b);color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 22px rgba(214,36,92,.25)}
   @media(max-width:760px){.cats{grid-template-columns:repeat(2,1fr)!important}.cat{min-height:56px;font-size:.92rem}}
+  .bslider.imgmode{min-height:0;aspect-ratio:1600/520;max-height:520px}
+  .bslide.bimg{background:#f4e8ee}
+  .bslide.bimg::before,.bslide.bimg::after{display:none}
+  .bslide.bimg a{display:block;width:100%;height:100%}
+  .bslide.bimg img{width:100%;height:100%;object-fit:cover;display:block}
+  @media(max-width:560px){.bslider.imgmode{aspect-ratio:16/9}}
   .hero .btn{padding:14px 28px;font-size:1.05rem}
   .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   `;
@@ -494,14 +500,23 @@
     document.querySelectorAll("#app .bmax").forEach(function (e) { e.textContent = m; });
     document.querySelectorAll("#app .bmaxw").forEach(function (e) { e.style.display = m > 0 ? "" : "none"; });
   }
+  var BANNERS = null;
   function addBanner() {
     var hero = document.querySelector("#app .hero");
     if (!hero || document.querySelector("#app .bslider")) return;
-    var html = '<div class="bslider">' + SLIDES.map(function (x, i) {
+    var imgMode = !!(BANNERS && BANNERS.length);
+    var list = imgMode ? BANNERS : SLIDES;
+    var html = '<div class="bslider' + (imgMode ? ' imgmode' : '') + '">' + list.map(function (x, i) {
+      if (imgMode) {
+        var lk = String(x.link || "");
+        var ext = /^https?:/i.test(lk);
+        return '<div class="bslide bimg' + (i === 0 ? ' on' : '') + '">' + (lk ? '<a href="' + esc2(lk) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' : '') +
+          '<img src="' + esc2(x.image) + '" alt="' + esc2(x.alt || "Banner") + '">' + (lk ? '</a>' : '') + '</div>';
+      }
       return '<div class="bslide ' + x.c + (i === 0 ? ' on' : '') + '"><div class="wrap"><h1>' + x.t + '<span class="hi">' + x.th + '</span></h1><p>' + x.s + '<span class="hi">' + x.sh + '</span></p><a class="btn" href="' + x.h + '">' + x.b + '<span class="hi">' + x.bh + '</span></a></div></div>';
     }).join("") +
       '<button type="button" class="bnav bprev" aria-label="Pichla">&lsaquo;</button><button type="button" class="bnav bnext" aria-label="Agla">&rsaquo;</button>' +
-      '<div class="bdots">' + SLIDES.map(function (x, i) { return '<button type="button" class="bdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'; }).join("") + '</div></div>';
+      '<div class="bdots">' + list.map(function (x, i) { return '<button type="button" class="bdot' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>'; }).join("") + '</div></div>';
     hero.insertAdjacentHTML("beforebegin", html);
     var el = document.querySelector("#app .bslider"), idx = 0, timer = null;
     var slides = el.querySelectorAll(".bslide"), dots = el.querySelectorAll(".bdot");
@@ -848,4 +863,16 @@
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c2185b"/>' +
     '<text x="32" y="44" font-size="34" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" fill="#ffffff">BH</text></svg>');
   document.head.appendChild(fav);
+
+  // ---- Banners Sheet se (agar Banners tab mein image links hon) ----
+  if (CONFIG.API.indexOf("PASTE_") !== 0) {
+    fetch(CONFIG.API + "?type=banners").then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.success && d.banners && d.banners.length) {
+        BANNERS = d.banners;
+        var old = document.querySelector("#app .bslider");
+        if (old) old.remove();
+        refresh();
+      }
+    }).catch(function () {});
+  }
 })();

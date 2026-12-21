@@ -70,6 +70,33 @@
 <h3>Customer Support</h3><p>For cancellation assistance, contact us through our official Email or WhatsApp support channels.</p>
 <p><strong>Important:</strong> Nothing in this policy limits any consumer rights available under applicable Indian laws.</p>`;
 
+  P.privacy = `<h2>Privacy Policy</h2>
+<p>At BuyHaven, we respect your privacy and are committed to protecting your personal information. This policy explains what information we collect and how we use it.</p>
+<h3>Information We Collect</h3><p>When you place an order, we collect the details you provide:</p>
+<ul><li>Name and mobile number.</li><li>Email address (optional).</li><li>Delivery address, city, state and PIN code.</li><li>Product details, quantity and any notes you add to your order.</li><li>If you create an account: your name, mobile number, email address (optional), a securely hashed password and the delivery addresses you choose to save.</li></ul><p>Your cart and login session are kept in your own browser (local storage) so that they work between visits. You can clear them at any time by logging out or clearing your browser data.</p>
+<h3>How We Use Your Information</h3>
+<ul><li>To confirm, process and deliver your order.</li><li>To contact you by phone, WhatsApp or email about your order.</li><li>To handle returns, replacements, refunds and cancellations.</li><li>To respond to your queries and provide customer support.</li></ul>
+<h3>Sharing of Information</h3><p>We do not sell your personal information. We share only the details needed to deliver your order (such as name, phone number and address) with our courier or delivery partners. We may also disclose information where required by law.</p>
+<h3>Data Storage and Security</h3><p>Order details are stored in secure online tools used by our team and are accessible only to authorised BuyHaven personnel. We take reasonable steps to protect your information, but no method of online transmission or storage is completely secure.</p>
+<h3>Third-Party Links</h3><p>Our website may contain links to third-party websites, including affiliate partner websites. We are not responsible for the privacy practices of those websites, so please read their policies before sharing any information.</p>
+<h3>Your Choices</h3><p>You may contact us to request correction or deletion of your personal information, subject to our need to keep records of completed orders where required by law.</p>
+<h3>Changes to This Policy</h3><p>We may update this Privacy Policy from time to time. The updated version will be available on this page.</p>
+<h3>Contact Us</h3><p>For privacy-related questions, contact BuyHaven through Email or WhatsApp using the details on our Contact Us page.</p>`;
+
+  P.terms = `<h2>Terms &amp; Conditions</h2>
+<p>By using the BuyHaven website and placing an order, you agree to the following terms.</p>
+<h3>General</h3><p>BuyHaven is a multi-category online shopping platform. We may update these terms, prices, products and policies at any time without prior notice. Please review this page from time to time.</p>
+<h3>Products and Pricing</h3><p>We try to display accurate product descriptions, images and prices. Product images may differ slightly from the actual product. Prices and availability are subject to change, and we may cancel an order in case of a pricing error or product unavailability.</p>
+<h3>Placing an Order</h3><p>By placing an order, you confirm that the details you provide are correct. An order is considered confirmed only after our team verifies it by phone, WhatsApp or email. We may decline or cancel any order for genuine reasons.</p>
+<h3>Payment</h3><p>BuyHaven currently accepts Cash on Delivery (COD) only. You must pay the confirmed order amount to the delivery partner at the time of delivery.</p>
+<h3>Delivery</h3><p>Delivery is subject to our Shipping &amp; Delivery Policy. Delivery times are estimates and may vary.</p>
+<h3>Returns, Refunds and Cancellations</h3><p>Returns, replacements, refunds and cancellations are governed by our Return &amp; Replacement Policy, Refund Policy and Order Cancellation Policy.</p>
+<h3>Affiliate Links</h3><p>Some products on BuyHaven link to third-party websites. These may be affiliate links, which means we may earn a commission if you buy through them, at no extra cost to you. Purchases made on those websites are subject to the terms, prices, delivery and return policies of that website, and BuyHaven is not responsible for them.</p>
+<h3>Acceptable Use</h3><p>You agree not to misuse the website, place false or fraudulent orders, or provide misleading information.</p>
+<h3>Limitation of Liability</h3><p>To the extent permitted by law, BuyHaven is not liable for indirect or incidental losses arising from the use of this website. Nothing in these terms limits any consumer rights available under applicable Indian laws.</p>
+<h3>Governing Law</h3><p>These terms are governed by the laws of India.</p>
+<h3>Contact Us</h3><p>For any questions about these terms, contact us through Email or WhatsApp using the details on our Contact Us page.</p>`;
+
   for (var k in P) { PAGES[k] = P[k]; }
 
   // Footer mein ek link ki jagah 4 alag policy links
