@@ -316,12 +316,12 @@
   var marketStyle = document.createElement("style");
   marketStyle.textContent = `
     :root{
-      --ink:#172337;--bg:#f5f7fa;--line:#e5eaf0;--brand:#2874f0;
-      --brand-d:#1558bd;--warm:#ff3f6c;--mute:#687386;
+      --ink:#203047;--bg:#fffdf9;--line:#e9e3da;--brand:#173f5f;
+      --brand-d:#102f49;--warm:#ff6b5f;--mute:#687386;
     }
     body{background:var(--bg);color:var(--ink);font-family:inherit}
     header{
-      background:#2874f0;
+      background:#173f5f;
       box-shadow:0 2px 10px rgba(20,45,90,.16);
       color:#fff;position:relative;z-index:40
     }
@@ -336,26 +336,26 @@
       box-shadow:0 2px 7px rgba(0,0,0,.12);background:#fff
     }
     .hsearch input{padding:12px 16px;color:#26364b}
-    .hsearch button{background:#fff;color:#2874f0;padding:0 16px}
+    .hsearch button{background:#fff;color:#173f5f;padding:0 16px}
     .hsearch button:hover{background:#f0f5ff}
     .catbar{background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.05);border:0}
     .catbar .wrap{justify-content:center;gap:2px}
     .catbar a,.catbar .ddtop{color:#273449;font-weight:700;padding:14px 16px;border:0}
-    .catbar a:hover,.catbar .ddtop:hover{color:#ff3f6c;background:#fff5f7}
-    .catbar a.on,.catbar .ddtop.on{color:#ff3f6c;border-bottom:3px solid #ff3f6c}
+    .catbar a:hover,.catbar .ddtop:hover{color:#ff6b5f;background:#fff5f7}
+    .catbar a.on,.catbar .ddtop.on{color:#ff6b5f;border-bottom:3px solid #ff6b5f}
     .ddmenu{border:1px solid #edf0f4;border-radius:8px}
     .ann{background:#172337;color:#fff;font-size:.82rem;letter-spacing:.25px}
     .ann .hi{color:#ffe36e}
     .bslider{border-radius:0;overflow:hidden}
     .bslide h1{font-weight:850;letter-spacing:-1px}
     .bslide p{line-height:1.55}
-    .bslide .btn{background:#fff;color:#2874f0;border-radius:5px;font-weight:800}
+    .bslide .btn{background:#fff;color:#173f5f;border-radius:5px;font-weight:800}
     .bnav{box-shadow:0 2px 8px rgba(0,0,0,.12)}
     .bdot.on{background:#fff}
     section{padding:26px 0}
     section h2{font-size:1.35rem;font-weight:800;letter-spacing:-.25px;color:#172337}
-    section h2::before{background:#ff3f6c}
-    .ctr::after{background:#ff3f6c}
+    section h2::before{background:#ff6b5f}
+    .ctr::after{background:#ff6b5f}
     .cats{gap:12px}
     .cat{
       background:#fff;border:1px solid #edf0f4;border-radius:7px;
@@ -374,21 +374,21 @@
       background:#f8f9fb;border:0;padding:12px;object-fit:contain
     }
     .prod .in{padding:12px 13px 14px}
-    .prod .ct{color:#ff3f6c;font-size:.72rem;font-weight:800;letter-spacing:.55px}
+    .prod .ct{color:#ff6b5f;font-size:.72rem;font-weight:800;letter-spacing:.55px}
     .prod .nm{color:#172337;font-size:.94rem;font-weight:650;line-height:1.4}
     .price{color:#172337;font-size:1.08rem;font-weight:850}
     .mrp{font-size:.82rem}
     .off{color:#16834a;font-weight:800;font-size:.8rem}
-    .dbadge{background:#ff3f6c;border-radius:3px}
+    .dbadge{background:#ff6b5f;border-radius:3px}
     .prod .btn,.btn{
-      background:#2874f0;color:#fff;border:0;border-radius:5px;
+      background:#173f5f;color:#fff;border:0;border-radius:5px;
       font-weight:750;transition:background .18s,transform .18s
     }
     .prod .btn:hover,.btn:hover{background:#1558bd;transform:translateY(-1px)}
     .btn.share{background:#fff;color:#16834a;border:1px solid #16834a}
     .vall .btn{border-radius:5px}
     .trust{background:#fff;border-top:1px solid #e9edf2}
-    .titem .ic{background:#eef4ff;color:#2874f0}
+    .titem .ic{background:#eef4ff;color:#173f5f}
     .titem b{color:#172337}
     footer{background:#172337;color:#c5cedb}
     footer a{color:#fff}
@@ -396,7 +396,7 @@
     .wa{background:#20bd5a}
     .pdetail .pbox,.trkbox{border-color:#e5eaf0;border-radius:8px}
     .pmain{border-radius:8px}
-    input:focus,select:focus,textarea:focus{outline:2px solid #8db5ff;border-color:#2874f0}
+    input:focus,select:focus,textarea:focus{outline:2px solid #8db5ff;border-color:#173f5f}
     .themebtn{border-color:rgba(255,255,255,.65)}
     html[data-theme="dark"] header{background:#142b4f}
     html[data-theme="dark"] .catbar a:hover{background:#1d3342;color:#ff7895}
@@ -459,6 +459,19 @@
       .bslider.imgmode{border-radius:0}
       .bottomnav{box-shadow:0 -3px 12px rgba(0,0,0,.08)}
     }
+
+    body,button,input,select,textarea,nav,.logo,.catbar,.btn{font-family:inherit!important}
+    .bslider.imgmode{aspect-ratio:16/5;max-height:600px;background:#f6f0e8}
+    .bslider.imgmode .bslide{display:none;position:relative;inset:auto}
+    .bslider.imgmode .bslide.on{display:block}
+    .bslider.imgmode .bslide img{display:block;width:100%;height:auto;aspect-ratio:16/5;object-fit:cover}
+    .bslider.imgmode .bnav{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.94);color:#173f5f;border:1px solid rgba(23,63,95,.16);box-shadow:0 3px 12px rgba(0,0,0,.16)}
+    .bslider.imgmode .bdot.on{background:#ff6b5f}
+    .prod a.btn.add-cart,.prod button.add-cart,.pdetail a.btn.add-cart,.pdetail button.add-cart{background:#2874c7!important;color:#fff!important;border-color:#2874c7!important}
+    .prod a.btn.buy-now,.prod a.btn[href^="#order/"],.pdetail a.btn.buy-now,.pdetail a.btn[href^="#order/"]{background:#159447!important;color:#fff!important;border-color:#159447!important}
+    html[data-theme="dark"] .bslider.imgmode{background:#152633}
+    html[data-theme="dark"] .bslider.imgmode .bnav{background:#203847;color:#fff}
+    @media(max-width:560px){.bslider.imgmode,.bslider.imgmode .bslide img{aspect-ratio:16/9}}
   `;
   document.head.appendChild(marketStyle);
 
@@ -727,10 +740,11 @@
     document.querySelectorAll("#app .bmaxw").forEach(function (e) { e.style.display = m > 0 ? "" : "none"; });
   }
   var BANNERS = [
-    { image: "jewellery-collection.webp", alt: "BuyHaven jewellery collection", link: "#shop" },
-    { image: "beauty-sale.webp", alt: "Beauty sale offers", link: "#shop" },
-    { image: "fashion-elegance.webp", alt: "Women's fashion collection", link: "#shop" },
-    { image: "origani-skincare-sale.webp", alt: "Skincare sale", link: "#shop" }
+    { image: "banner-skincare.webp", alt: "BuyHaven skincare collection", link: "#shop" },
+    { image: "banner-jewellery.webp", alt: "BuyHaven jewellery collection", link: "#shop" },
+    { image: "banner-men.webp", alt: "BuyHaven men's clothing", link: "#shop" },
+    { image: "banner-women.webp", alt: "BuyHaven women's clothing", link: "#shop" },
+    { image: "banner-sale.webp", alt: "BuyHaven shopping sale", link: "#shop" }
   ];
   function addBanner() {
     var hero = document.querySelector("#app .hero");
