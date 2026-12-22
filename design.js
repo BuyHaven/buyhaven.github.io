@@ -547,7 +547,7 @@
     var f = products.filter(function (p) { return String(p.Featured || "").trim().toLowerCase() === "yes"; }).slice(0, 8);
     if (!f.length) return;
     sec.insertAdjacentHTML("beforebegin",
-      '<section id="featured"><div class="wrap"><h2>Featured Products</h2><div class="grid">' + f.map(card).join("") + '</div></div></section>');
+      '<section id="featured"><div class="wrap"><h2>Trending Now</h2><div class="grid">' + f.map(card).join("") + '</div></div></section>');
   }
 
   // ---- Affiliate links (Sheet ke AffiliateLink column mein link ho to Buy Now button) ----
@@ -1059,12 +1059,7 @@
     }
   }
   function addViewAll() {
-    ["deals", "featured", "latest"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (!el || !el.querySelector(".grid")) return;
-      var host = id === "latest" ? el : el.querySelector(".wrap");
-      if (host && !host.querySelector(".vall")) host.insertAdjacentHTML("beforeend", '<div class="vall"><a class="btn dark" href="#shop">View all products</a></div>');
-    });
+    document.querySelectorAll("#app .vall").forEach(function (e) { e.remove(); });
   }
   function buildFooter() {
     var fc = document.querySelector("footer .fcols");
@@ -1095,6 +1090,27 @@
     html[data-theme="dark"] .bh-carousel-arrows button{background:#172733;color:#e6eef3;border-color:#38505f}
     html[data-theme="dark"] .bh-carousel-arrows button:hover{background:#159447;color:#fff}
     @media(max-width:760px){header nav a,.catbar a,.catbar .ddtop{font-size:11px;padding:7px 7px}.bh-carousel-arrows{margin-top:-5px}.bslider.imgmode .bnav{width:34px;height:34px;font-size:24px}.bslider.imgmode .bprev{left:8px}.bslider.imgmode .bnext{right:8px}footer{padding-bottom:70px}}
+    /* Trendy action buttons */
+    .prod a.btn[href^="#order/"],.pdetail a.btn[href^="#order/"],.prod a.btn.buy-now,.pdetail a.btn.buy-now{
+      background:linear-gradient(135deg,#22c55e,#0f8f47)!important;border:0!important;border-radius:999px!important;
+      font-weight:800;letter-spacing:.3px;box-shadow:0 6px 16px rgba(21,148,71,.35);transition:transform .2s,box-shadow .2s
+    }
+    .prod a.btn[href^="#order/"]::after,.pdetail a.btn[href^="#order/"]::after,.prod a.btn.buy-now::after,.pdetail a.btn.buy-now::after{
+      content:"→";display:inline-block;margin-left:7px;transition:transform .2s
+    }
+    .prod a.btn[href^="#order/"]:hover,.pdetail a.btn[href^="#order/"]:hover,.prod a.btn.buy-now:hover,.pdetail a.btn.buy-now:hover{
+      transform:translateY(-2px);box-shadow:0 10px 22px rgba(21,148,71,.45);background:linear-gradient(135deg,#1fb85c,#0b7a3b)!important
+    }
+    .prod a.btn[href^="#order/"]:hover::after,.pdetail a.btn[href^="#order/"]:hover::after,.prod a.btn.buy-now:hover::after,.pdetail a.btn.buy-now:hover::after{transform:translateX(4px)}
+    .prod .cartbtn{background:#fff!important;color:#1d6fd1!important;border:2px solid #2874c7!important;border-radius:999px!important;font-weight:800;transition:all .2s}
+    .prod .cartbtn:hover{background:linear-gradient(135deg,#2f86e6,#1558a8)!important;color:#fff!important;border-color:transparent!important;transform:translateY(-2px);box-shadow:0 10px 22px rgba(40,116,199,.4)}
+    .pdetail #cb_add{background:linear-gradient(135deg,#2f86e6,#1558a8)!important;border:0!important;border-radius:999px!important;font-weight:800;box-shadow:0 6px 16px rgba(40,116,199,.35);transition:transform .2s,box-shadow .2s}
+    .pdetail #cb_add:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(40,116,199,.45)}
+    .csum .btn.dark,.authbox .btn.dark{border-radius:999px!important;font-weight:800;box-shadow:0 6px 16px rgba(3,105,161,.3)}
+    .bh-trend{display:inline-flex;align-items:center;margin-right:6px;padding:0 16px;height:34px;border-radius:999px;background:linear-gradient(135deg,#ff6b5f,#ff3d6e);color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.3px;box-shadow:0 4px 12px rgba(255,61,110,.35);white-space:nowrap;transition:transform .2s,box-shadow .2s}
+    .bh-trend:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(255,61,110,.45);color:#fff}
+    @media(max-width:560px){.bh-trend{padding:0 11px;font-size:.72rem}}
+
   `;
   document.head.appendChild(bhExtraStyle);
 
@@ -1108,16 +1124,12 @@
   }
   (function () {
     var t = DEFAULT_THEME;
-    try { t = localStorage.getItem("bh_theme") || DEFAULT_THEME; } catch (e) {}
+    try { localStorage.removeItem("bh_theme"); } catch (e) {}
     document.documentElement.setAttribute("data-theme", t);
   })();
   function addThemeBtn() {
-    var bar = document.querySelector("header .bar");
-    if (!bar || document.getElementById("themebtn")) return;
-    bar.insertAdjacentHTML("beforeend", '<button type="button" id="themebtn" class="themebtn" aria-label="Switch light / dark mode" title="Light / Dark"></button>');
     var b = document.getElementById("themebtn");
-    b.onclick = function () { applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); };
-    b.innerHTML = ico(document.documentElement.getAttribute("data-theme") === "dark" ? ICONS.sun : ICONS.moon);
+    if (b) b.remove();
   }
 
   // ---- Home: "Shop by category" hatao, "Top Deals" jodo ----
@@ -1151,20 +1163,25 @@
     ann.innerHTML = '<span>✦ Fresh Finds, Better Prices</span><span class="hi">Limited-time offers across categories</span><span>Secure Checkout · Easy Returns</span>';
   }
   function addProductCarouselControls() {
+    var first = true;
     ["deals", "featured", "latest"].forEach(function (id) {
-      var sec = document.getElementById(id), grid = sec && sec.querySelector(".grid");
-      if (!grid || sec.querySelector(".bh-carousel-arrows")) return;
+      var el = document.getElementById(id), grid = el && el.querySelector(".grid");
+      if (!grid) return;
+      var host = id === "latest" ? el.parentNode : el;
+      if (host.querySelector(".bh-carousel-arrows")) { first = false; return; }
       var wrap = document.createElement("div");
       wrap.className = "bh-carousel-arrows";
-      wrap.innerHTML = '<button type="button" class="bh-scroll-prev" aria-label="Scroll products left">‹</button><button type="button" class="bh-scroll-next" aria-label="Scroll products right">›</button>';
-      var heading = sec.querySelector("h2");
+      wrap.innerHTML = (first ? '<a class="bh-trend" href="#shop">Explore Trending Picks &rarr;</a>' : '') +
+        '<button type="button" class="bh-scroll-prev" aria-label="Scroll products left">\u2039</button><button type="button" class="bh-scroll-next" aria-label="Scroll products right">\u203A</button>';
+      first = false;
+      var heading = host.querySelector("h2");
       if (heading) heading.insertAdjacentElement("afterend", wrap);
-      function move(dir) { grid.scrollBy({left: dir * Math.max(240, grid.clientWidth * .78), behavior:"smooth"}); }
-      var prev = wrap.querySelector(".bh-scroll-prev"), next = wrap.querySelector(".bh-scroll-next");
-      prev.addEventListener("click", function(){move(-1);});
-      next.addEventListener("click", function(){move(1);});
-      prev.addEventListener("mouseenter", function(){move(-1);});
-      next.addEventListener("mouseenter", function(){move(1);});
+      else host.insertBefore(wrap, host.firstChild);
+      function move(dir) { grid.scrollBy({ left: dir * Math.max(240, grid.clientWidth * .78), behavior: "smooth" }); }
+      wrap.querySelector(".bh-scroll-prev").addEventListener("click", function () { move(-1); });
+      wrap.querySelector(".bh-scroll-next").addEventListener("click", function () { move(1); });
+      wrap.querySelector(".bh-scroll-prev").addEventListener("mouseenter", function () { move(-1); });
+      wrap.querySelector(".bh-scroll-next").addEventListener("mouseenter", function () { move(1); });
     });
   }
   function refresh() { addPromoStrip(); addHeaderExtras(); addThemeBtn(); buildFooter(); addBottomNav(); markCatbar(); applyPendingSearch(); addReturnLinks(); addTrackLinks(); if (addReturnPage() || addTrackPage()) return; addBanner(); removeCats(); updateMax(); addTrust(); addFeatured(); addDeals(); addViewAll(); addHomePolish(); addProductCarouselControls(); applyDiscounts(); applyAffiliate(); linkCards(); addDetail(); addSort(); }
