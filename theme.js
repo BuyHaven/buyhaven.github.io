@@ -1,44 +1,56 @@
-/* BUYHAVEN theme: Deep Teal + Light Yellow + Orange. index.html mein sabse aakhri script rakhein. */
+/* BUYHAVEN theme: Off-White + Dark Pink + Green Order button. index.html mein sabse aakhri script rakhein. */
 (function () {
   // Colour yahin badlo
-  var TEAL = "#0b4f4a", TEAL2 = "#0f6b63", YELLOW = "#fff3c4", CREAM = "#fffbea", ORANGE = "#c95f08", BRIGHT = "#f59e2b", INK = "#163230";
+  var PINK = "#9d174d", PINK2 = "#be185d", BORDER = "#d98aab", SOFT = "#fcebf2",
+      PAGE = "#faf7f2", CARD = "#fffdfa", GREEN = "#15803d", GREEN2 = "#166534", INK = "#26151d";
 
   var rules = [
-    ["header", "background:" + TEAL],
+    ["header", "background:" + PINK + ";box-shadow:0 2px 10px rgba(157,23,77,.25)"],
     [".logo", "color:#fff"],
-    [".logo span", "color:#ffd766"],
-    [".ann", "background:" + TEAL + ";color:" + YELLOW],
-    [".catbar", "background:" + YELLOW],
-    [".catbar a, .catbar .ddtop", "color:" + TEAL],
-    [".catbar a:hover, .catbar a.on, .catbar .ddtop.on", "color:#a34d05;border-bottom-color:" + BRIGHT],
-    [".hsearch", "border-color:" + BRIGHT],
-    [".hsearch button", "background:" + BRIGHT + ";color:" + INK],
-    [".hlogin", "color:" + TEAL],
-    [".hcart .cn, .dbadge", "background:" + ORANGE + ";color:#fff"],
-    [".btn.dark, .pdetail #cb_add", "background:" + TEAL2 + ";color:#fff"],
-    ['.prod a.btn[href^="#order/"], .pdetail a.btn[href^="#order/"], .prod a.btn.buy-now, .pdetail a.btn.buy-now, #ck_go, .csum a.btn.dark', "background:" + ORANGE + ";color:#fff;box-shadow:0 6px 14px rgba(201,95,8,.3)"],
-    [".prod .cartbtn", "background:#fff;color:" + TEAL + ";border:2px solid " + TEAL2],
-    [".prod .cartbtn:hover", "background:" + TEAL2 + ";color:#fff"],
+    [".logo span", "color:#ffd3e3"],
+    [".ann", "background:#6f0f36;color:#ffe4ee"],
+    [".catbar", "background:" + CARD + ";border-bottom:1px solid " + BORDER],
+    [".catbar a, .catbar .ddtop", "color:" + INK],
+    [".catbar a:hover, .catbar a.on, .catbar .ddtop.on", "color:" + PINK + ";border-bottom-color:" + PINK],
+    [".hsearch", "background:#fff;border:2px solid #fff"],
+    [".hsearch button", "background:transparent;color:" + PINK],
+    [".hlogin", "color:" + PINK],
+    [".hcart .cn", "background:#fff;color:" + PINK],
+
+    [".prod", "background:" + CARD + ";border:1px solid " + BORDER + ";border-radius:14px;box-shadow:none"],
+    [".prod:hover", "border-color:" + PINK + ";box-shadow:0 10px 24px rgba(157,23,77,.14)"],
+    [".prod img, .prod .noimg", "background:" + CARD],
+    [".panel > .wrap", "background:" + PAGE + ";border:1px solid " + BORDER + ";border-radius:14px;box-shadow:none"],
+    [".box, .fside, .sorttabs, .csum, .crow, .trkbox, .pmain, .cat", "background:" + CARD + ";border:1px solid " + BORDER],
+    ["input, select, textarea", "border-color:" + BORDER],
+    [".hsearch input", "border:0"],
+    [".dbadge", "background:" + PINK + ";color:#fff"],
+    [".off", "color:" + GREEN + ";background:none"],
+    [".prod .ct", "color:" + PINK2],
+
+    [".btn.dark, .pdetail #cb_add", "background:" + PINK + ";color:#fff;box-shadow:none"],
+    ['.prod a.btn[href^="#order/"], .pdetail a.btn[href^="#order/"], .prod a.btn.buy-now, .pdetail a.btn.buy-now, #ck_go, .csum a.btn.dark', "background:" + GREEN + ";color:#fff;box-shadow:0 5px 12px rgba(21,128,61,.28)"],
+    ['.prod a.btn[href^="#order/"]:hover, .pdetail a.btn[href^="#order/"]:hover, #ck_go:hover', "background:" + GREEN2],
+    [".prod .cartbtn", "background:" + CARD + ";color:" + PINK + ";border:1.5px solid " + PINK],
+    [".prod .cartbtn:hover", "background:" + SOFT + ";color:" + PINK],
     [".btn[disabled]", "background:#c9ced8;color:#fff;box-shadow:none"],
-    [".off", "color:#a34d05;background:none"],
-    [".prod .ct", "color:" + TEAL2],
-    [".bs1", "background:linear-gradient(120deg," + TEAL + "," + TEAL2 + ")"],
-    [".bs2", "background:linear-gradient(120deg," + TEAL + "," + ORANGE + ")"],
-    [".bs3", "background:linear-gradient(120deg," + TEAL2 + "," + TEAL + ")"],
-    [".bs4", "background:linear-gradient(120deg," + ORANGE + "," + TEAL + ")"],
-    [".bslide .btn", "background:" + YELLOW + ";color:" + TEAL],
-    [".bslider .bdot.on", "background:" + BRIGHT],
-    ["#offerbar", "background-image:linear-gradient(90deg," + TEAL + "," + TEAL2 + "," + ORANGE + "," + TEAL2 + "," + TEAL + ")"],
-    [".bh-trend", "background:" + ORANGE + ";color:#fff;box-shadow:0 4px 12px rgba(201,95,8,.3)"],
-    ["section h2::before, .ctr::after", "background:" + BRIGHT],
-    ["footer", "background:#083b37;color:#f5ecc8"],
-    ["footer a", "color:" + YELLOW],
-    ["footer .fh", "color:#ffd766"]
+
+    [".bs1", "background:linear-gradient(120deg," + PINK + "," + PINK2 + ")"],
+    [".bs2", "background:linear-gradient(120deg,#6f0f36," + PINK2 + ")"],
+    [".bs3", "background:linear-gradient(120deg," + PINK2 + ",#db2777)"],
+    [".bs4", "background:linear-gradient(120deg," + PINK + ",#6f0f36)"],
+    [".bslide .btn", "background:#fff;color:" + PINK],
+    ["#offerbar", "background-image:linear-gradient(90deg,#6f0f36," + PINK2 + "," + PINK + "," + PINK2 + ",#6f0f36)"],
+    [".bh-trend", "background:" + PINK + ";color:#fff;box-shadow:none"],
+    ["section h2::before, .ctr::after", "background:" + PINK],
+    ["footer", "background:#4c0a26;color:#f6d5e2"],
+    ["footer a", "color:#fff"],
+    ["footer .fh", "color:#f3a9c5"]
   ];
 
   function important(body) { return body.split(";").map(function (d) { return d + "!important"; }).join(";"); }
-  var css = ":root,html[data-theme]{" + important("--brand:" + TEAL2 + ";--brand-d:" + TEAL + ";--bg:" + CREAM + ";--line:#eadfb8;--ink:" + INK + ";--mute:#566a66") + "}" +
-    "html body{" + important("background:" + CREAM + ";color:" + INK) + "}";
+  var css = ":root,html[data-theme]{" + important("--brand:" + PINK + ";--brand-d:#6f0f36;--bg:" + PAGE + ";--line:#eccbd9;--ink:" + INK + ";--mute:#715c66") + "}" +
+    "html body{" + important("background:" + PAGE + ";color:" + INK) + "}";
 
   rules.forEach(function (r) {
     var selector = r[0].split(", ").map(function (s) { return "html body " + s; }).join(",");
@@ -53,6 +65,6 @@
   document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.remove(); });
   var meta = document.createElement("meta");
   meta.name = "theme-color";
-  meta.content = TEAL;
+  meta.content = PINK;
   document.head.appendChild(meta);
 })();
